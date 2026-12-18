@@ -1,13 +1,23 @@
 """
-fx_2_0 (.fxo) inspection / matching tool.
+fx_2_0 (.fxo) inspection / matching tool for the FIFA shader reconstruction.
 
-  python fxtool.py dump    file.fxo                 full effect dump (params, annotations, sampler states, passes, asm)
-  python fxtool.py build   file.fx out.fxo          compile with D3DCompiler_43 (9.29.952.3111, same as FIFA 14)
-  python fxtool.py compare file.fx original.fxo     compile and compare against the original effect
+  python tools/fxtool.py status                    verify every .fx in the repo, show progress and what is left
+  python tools/fxtool.py similar  NAME             closest other effects (start from a solved one)
+  python tools/fxtool.py skeleton NAME             write a new .fx: all declarations and techniques, stub functions
+  python tools/fxtool.py asm      NAME [filter]    register map + instructions of every unique shader
+  python tools/fxtool.py dump     NAME [-noasm]    everything: params, annotations, sampler states, passes, asm
+  python tools/fxtool.py compare  NAME [-q]        compile the .fx and compare it with the original .fxo
+  python tools/fxtool.py build    FILE.fx OUT.fxo  only compile
 
-Needs 64-bit Python on Windows with D3DCompiler_43.dll (DirectX June 2010 runtime).
+NAME is an effect name (ball, shaderboot/texture) or a path to a .fx / .fxo file.
+try_variants() at the end of this file tests many source variants at once, see CLAUDE.md.
+
+Needs Python 3.8+ on Windows and D3DCompiler_43.dll (DirectX End-User Runtimes, June 2010).
 """
-import ctypes, difflib, os, re, struct, sys
+import ctypes, difflib, glob, os, re, struct, sys
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # ---------------------------------------------------------------- D3DCompiler
 class Blob:
@@ -22,7 +32,11 @@ _dll = None
 def d3dc():
     global _dll
     if _dll is None:
-        _dll = ctypes.WinDLL('D3DCompiler_43.dll')
+        try:
+            _dll = ctypes.WinDLL('D3DCompiler_43.dll')
+        except OSError:
+            raise SystemExit('D3DCompiler_43.dll not found: install "DirectX End-User Runtimes (June 2010)" from Microsoft.\n'
+                             'Other D3DCompiler versions produce different code and cannot be used.')
     return _dll
 
 def disasm(code):
@@ -45,8 +59,8 @@ def read_source(path):
         out.append(read_source(os.path.join(os.path.dirname(path), m.group(1))) + '\n' if m else line)
     return ''.join(out)
 
-def compile_fx(path, flags=FLAGS, profile='fx_2_0', entry=None, defines=()):
-    src = read_source(path).encode('latin1')
+def compile_fx(path, flags=FLAGS, profile='fx_2_0', entry=None, defines=(), text=None):
+    src = read_source(path).encode('latin1') if text is None else text.encode('latin1')
     class Macro(ctypes.Structure):
         _fields_ = [('n', ctypes.c_char_p), ('d', ctypes.c_char_p)]
     macros = (Macro * (len(defines) + 1))(*[Macro(n.encode(), d.encode()) for n, d in defines])
@@ -98,6 +112,7 @@ ENUMS = {'MagFilter': FILTER, 'MinFilter': FILTER, 'MipFilter': FILTER, 'Address
          'ZFunc': CMP, 'AlphaFunc': CMP, 'StencilFunc': CMP, 'SrcBlend': BLEND, 'DestBlend': BLEND, 'SrcBlendAlpha': BLEND,
          'DestBlendAlpha': BLEND, 'CullMode': {1: 'None', 2: 'CW', 3: 'CCW'},
          'BlendOp': {1: 'Add', 2: 'Subtract', 3: 'RevSubtract', 4: 'Min', 5: 'Max'}}
+ENUMS['BlendOpAlpha'] = ENUMS['BlendOp']
 
 class Effect:
     def __init__(self, data):
@@ -111,17 +126,18 @@ class Effect:
         for _ in range(nparam):
             t, v, flags, nann = self.rd(4)
             ann = [self.var(*self.rd(2)) for _ in range(nann)]
-            self.params.append(dict(self.var(t, v), flags=flags, ann=ann))
+            self.params.append(dict(self.var(t, v), flags=flags, ann=ann, off=self.u(t, 3)[2]))
         self.techs = []
         for _ in range(ntech):
             name, nann, npass = self.rd(3)
-            tech = dict(name=self.s(name), ann=[self.var(*self.rd(2)) for _ in range(nann)], passes=[])
+            tech = dict(name=self.s(name), off=name, ann=[self.var(*self.rd(2)) for _ in range(nann)], passes=[])
             for _ in range(npass):
                 name, nann, nst = self.rd(3)
                 ps = dict(name=self.s(name), ann=[self.var(*self.rd(2)) for _ in range(nann)])
                 ps['states'] = [self.state(*self.rd(4)) for _ in range(nst)]
                 tech['passes'].append(ps)
             self.techs.append(tech)
+        self.declarations = data[:self.p]   # everything except texture names and shader code
         nstr, nres = self.rd(2)
         for _ in range(nstr):
             i, size = self.rd(2)
@@ -237,30 +253,241 @@ def body(code):
     """instruction lines only"""
     return [l.strip() for l in disasm(code).splitlines() if l.strip() and not l.strip().startswith('//')]
 
-def compare(src, orig, verbose=True, flags=FLAGS):
-    ours_raw = compile_fx(src, flags)
-    orig_raw = open(orig, 'rb').read()
+def registers(code):
+    """c0=World*4 s0=diffuseTextureSampler ..."""
+    t = disasm(code)
+    if 'Registers:' not in t: return ''
+    t = t[t.index('Registers:'):].split('Default values:')[0]
+    return ' '.join('%s=%s%s' % (r, n, '*' + k if k != '1' else '') for n, r, k in re.findall(r'//\s+(\w+)\s+([bcis]\d+)\s+(\d+)', t))
+
+# ---------------------------------------------------------------- repository
+def repo_effects():
+    """{name: (source .fx, original .fxo)}, name = path below original_files/<game>/ without extension"""
+    out = {}
+    for fxo in sorted(glob.glob(os.path.join(ROOT, 'original_files', '**', '*.fxo'), recursive=True)):
+        rel = os.path.relpath(fxo, os.path.join(ROOT, 'original_files'))[:-1]
+        out[rel.replace(os.sep, '/').split('/', 1)[1][:-3]] = (os.path.join(ROOT, rel), fxo)
+    return out
+
+def locate(name):
+    """effect name or path -> (name, .fx path, .fxo path)"""
+    all_ = repo_effects()
+    n = name.replace('\\', '/')
+    if n in all_: return (n,) + all_[n]
+    full = os.path.normcase(os.path.abspath(name))
+    for k, (fx, fxo) in all_.items():
+        if full in (os.path.normcase(fx), os.path.normcase(fxo)): return k, fx, fxo
+    if os.path.isfile(name): return os.path.basename(name), name, name
+    near = difflib.get_close_matches(n, all_, 5, 0.5)
+    raise SystemExit('unknown effect "%s"%s' % (name, ', did you mean: ' + ', '.join(near) if near else ''))
+
+def load(path):
+    return Effect(open(path, 'rb').read())
+
+def unique_shaders(e):
+    """[(bytecode, [names])] in file order"""
+    out = {}
+    for n, c in e.shaders(): out.setdefault(c, []).append(n)
+    return list(out.items())
+
+# ---------------------------------------------------------------- compare
+def compare(fx, fxo, verbose=True):
+    ours_raw, orig_raw = compile_fx(fx), open(fxo, 'rb').read()
     if ours_raw == orig_raw:
-        print('IDENTICAL FILE: %s == %s (%d bytes)' % (os.path.basename(src), os.path.basename(orig), len(orig_raw)))
+        print('IDENTICAL FILE: %s == %s (%d bytes)' % (os.path.basename(fx), os.path.basename(fxo), len(orig_raw)))
         return True
     print('files differ (%d vs original %d bytes)' % (len(ours_raw), len(orig_raw)))
     a, b = Effect(orig_raw), Effect(ours_raw)
-    d = list(difflib.unified_diff(a.dump(False).splitlines(), b.dump(False).splitlines(), 'original', 'ours', lineterm='', n=0))
-    print('effect structure:', 'MATCH' if not d else 'DIFFERS\n' + '\n'.join(d))
+    if a.declarations == b.declarations: print('declarations: BYTE-IDENTICAL')
+    else:
+        ta, tb = [re.sub(r'\d+ bytes', 'code', x.dump(False)).splitlines() for x in (a, b)]
+        d = list(difflib.unified_diff(ta, tb, 'original', 'ours', lineterm='', n=0))
+        print('declarations: DIFFER' + ('\n' + '\n'.join(d) if d else
+              ' only in textual order: a parameter is declared before/after a different technique than in the original'))
     sb = dict(b.shaders())
-    for name, ca in a.shaders():
-        cb = sb.get(name)
-        if cb is None: print(name, 'MISSING'); continue
-        if ca == cb: print(name, 'BYTE-IDENTICAL'); continue
+    for ca, names in unique_shaders(a):
+        title = ', '.join(names)
+        got = [sb.get(n) for n in names]
+        if None in got: print(title, 'MISSING'); continue
+        if all(c == ca for c in got): print(title, 'BYTE-IDENTICAL'); continue
+        cb = next(c for c in got if c != ca)
         la, lb = body(ca), body(cb)
-        if la == lb: print(name, 'same instructions, different constant table/comment'); continue
+        if la == lb: print(title, 'same instructions, different constant table (compare the "asm" register maps)'); continue
         d = list(difflib.unified_diff(la, lb, 'original', 'ours', lineterm='', n=1))
-        print(name, 'DIFFERS: original %d lines, ours %d lines, %d changed' % (len(la), len(lb), sum(x[0] in '+-' for x in d) - 2))
+        print(title, 'DIFFERS: original %d lines, ours %d lines, %d changed' % (len(la), len(lb), sum(x[0] in '+-' for x in d) - 2))
         if verbose: print('\n'.join(d))
     return False
 
+# ---------------------------------------------------------------- status / similar
+def status():
+    all_ = repo_effects()
+    have = [n for n in all_ if os.path.isfile(all_[n][0])]
+    def check(n):
+        try: return compile_fx(all_[n][0]) == open(all_[n][1], 'rb').read()
+        except RuntimeError: return False
+    with ThreadPoolExecutor() as ex: ok = dict(zip(have, ex.map(check, have)))
+    todo = []
+    for n in all_:
+        if n not in ok:
+            u = unique_shaders(load(all_[n][1]))
+            todo.append((sum(len(body(c)) for c, _ in u), len(u), n))
+    print('byte-identical: %d of %d' % (sum(ok.values()), len(all_)))
+    print('  ' + ' '.join(n for n in have if ok[n]))
+    bad = [n for n in have if not ok[n]]
+    if bad: print('in progress (do not match yet): %d\n  %s' % (len(bad), ' '.join(bad)))
+    print('not started: %d   (unique instructions / unique shaders / name)' % len(todo))
+    for size, k, n in sorted(todo): print('  %5d %2d  %s' % (size, k, n))
+    return not bad
+
+def similar(name, top=10):
+    all_ = repo_effects()
+    ops = lambda c: [l.split()[0] for l in body(c) if not l.startswith(('def', 'dcl'))]
+    info = lambda fxo: [(c, n[0].endswith('VertexShader'), ops(c)) for c, n in unique_shaders(load(fxo))]
+    with ThreadPoolExecutor() as ex: data = dict(zip(all_, ex.map(lambda n: info(all_[n][1]), all_)))
+    me, rows = data[name], []
+    for n, other in data.items():
+        if n == name: continue
+        codes, total, score = {c for c, _, _ in other}, 0, 0.0
+        for c, is_vs, o in me:
+            w = len(o); total += w
+            if c in codes: score += w; continue
+            best = 0
+            for _, v, q in other:
+                if v == is_vs:
+                    m = difflib.SequenceMatcher(None, o, q, False)
+                    if m.real_quick_ratio() > best and m.quick_ratio() > best: best = max(best, m.ratio())
+            score += w * best
+        rows.append((score / max(total, 1), sum(c in codes for c, _, _ in me), n))
+    print('%s: %d unique shaders\nsimilarity  identical shaders  effect' % (name, len(me)))
+    for r, k, n in sorted(rows, reverse=True)[:top]:
+        print('   %5.1f%%  %2d of %-2d            %s%s' % (r * 100, k, len(me), n, '  [source available]' if os.path.isfile(all_[n][0]) else ''))
+
+# ---------------------------------------------------------------- skeleton
+def flt(x):
+    """shortest literal that gives the same 32 bit float"""
+    for p in range(1, 10):
+        t = '%.*g' % (p, x)
+        if struct.pack('<f', float(t)) == struct.pack('<f', x): break
+    return t + ('f' if '.' in t or 'e' in t else '.0f')
+
+def lit_value(t):
+    v = t['value']
+    f = flt if t['type'] == 'float' else (lambda x: 'true' if x else 'false') if t['type'] == 'bool' else str
+    return f(v[0]) if len(v) == 1 else '{ ' + ', '.join(map(f, v)) + ' }'
+
+BOOL_STATES = ('ZEnable', 'ZWriteEnable', 'AlphaTestEnable', 'AlphaBlendEnable', 'SeparateAlphaBlendEnable', 'StencilEnable',
+               'ScissorTestEnable', 'SRGBWriteEnable', 'FogEnable')
+SAMPLER_DEFAULTS = [('BorderColor', 0), ('MipMapLodBias', 0), ('MaxMipLevel', 0), ('MaxAnisotropy', 1)]
+
+def skeleton(e, title):
+    def state(s, where):
+        v, op = s['var'], s['op']
+        if 'value' not in v: return e.ststr(s, where) + ';'
+        x = v['value'][0]
+        if len(v['value']) > 1: t = 'float4(%s)' % ', '.join(map(flt, v['value']))
+        elif op in ENUMS and x in ENUMS[op]: t = ENUMS[op][x]
+        elif op in BOOL_STATES and x in (0, 1): t = 'true' if x else 'false'
+        else: t = lit_value(v)
+        return '%s = %s;' % (op, t)
+    def param(i, t):
+        o = ('shared ' if t['flags'] & 1 else '') + e.tyname(t) + ' ' + t['name']
+        if t['elems']: o += '[%d]' % t['elems']
+        if t['sem']: o += ' : ' + t['sem']
+        o += e.annstr(t['ann'])
+        if 'states' in t:
+            st = [(s, state(s, (0xffffffff, i, k))) for k, s in enumerate(t['states'])]
+            k = next((k for k, (s, _) in enumerate(st) if s['op'] == 'Texture'), 0)
+            rest = [s['op'] for s, _ in st[k:]]
+            expect = ['%s = %d;' % d for d in SAMPLER_DEFAULTS if d[0] not in rest]
+            lines = [x for _, x in st]
+            if [x.replace('0.0f', '0') for x in lines[:k]] == expect: lines = ['DEFAULT_SAMPLER_STATES'] + lines[k:]
+            return o + ' = sampler_state\n{\n' + ''.join('    %s\n' % x for x in lines) + '};\n'
+        if t['type'] == 'string': o += ' = ' + e.vstr(t)
+        elif 'value' in t and any(t['value']): o += ' = ' + lit_value(t)
+        return o + ';'
+    names, stubs = {}, []
+    count = {'VertexShader': 0, 'PixelShader': 0}
+    for c, use in unique_shaders(e):
+        kind = use[0].split('/')[-1]; pre = kind[0].lower() + 's'
+        count[kind] += 1
+        names[c] = pre + ('_main' if count[kind] == 1 else '_%d' % count[kind])
+        stubs.append('// used by ' + ', '.join(use) + '\n' + (
+            'float4 %s(float4 position : POSITION) : POSITION\n{\n    return position; // TODO\n}\n' if pre == 'vs' else
+            'float4 %s() : COLOR\n{\n    return 0.0f; // TODO\n}\n') % names[c])
+    items = [(t['off'], 0, i) for i, t in enumerate(e.params)] + [(t['off'], 1, i) for i, t in enumerate(e.techs)]
+    out, last, stubbed = [], None, False
+    for _, is_tech, i in sorted(items):
+        if not is_tech:
+            t = e.params[i]; x = param(i, t)
+            if last and ('texture' in t['type'] or last == 'states' or last == 'tech'): out.append('')
+            out.append(x.rstrip('\n')); last = 'states' if 'states' in t else 'value'
+            continue
+        if not stubbed: out += ['', '\n'.join(stubs)]; stubbed = True
+        t = e.techs[i]
+        out.append('technique %s%s\n{' % (t['name'], e.annstr(t['ann'])))
+        for pi, q in enumerate(t['passes']):
+            out.append('    pass %s%s\n    {' % (q['name'], e.annstr(q['ann'])))
+            for si, s in enumerate(q['states']):
+                c = e.shader(i, pi, si)
+                if s['op'] in count and c:
+                    v = struct.unpack_from('<I', c)[0]
+                    out.append('        %s = compile %s_%d_%d %s();' % (s['op'], s['op'][0].lower() + 's', v >> 8 & 255, v & 255, names[c]))
+                else: out.append('        ' + state(s, (i, pi, si)))
+            out.append('    }')
+        out.append('}'); last = 'tech'
+    text = '\n'.join(out) + '\n'
+    head = '// %s.fx\n// build: fxc /T fx_2_0 /Op /Gec (9.29.952.3111)\n\n' % title
+    if 'DEFAULT_SAMPLER_STATES' in text:
+        head += '#define DEFAULT_SAMPLER_STATES ' + ' '.join('%s = %d;' % d for d in SAMPLER_DEFAULTS) + '\n\n'
+    return head + text
+
+# ---------------------------------------------------------------- experiments
+def try_variants(name, variants, shader, show=40):
+    """
+    Compile many versions of a .fx at once and rank them by distance to the original shader (0 = byte-identical).
+      variants: {'label': [(old text, new text), ...]}   every old text must occur exactly once
+      shader:   e.g. 'basic/P0/PixelShader'
+    """
+    _, fx, fxo = locate(name)
+    src, want = read_source(fx), dict(load(fxo).shaders())[shader]
+    target = body(want)
+    def run(item):
+        label, edits = item
+        t = src
+        for a, b in edits:
+            if t.count(a) != 1: return 10**6, label, ['old text found %d times: %s' % (t.count(a), a.strip()[:80])]
+            t = t.replace(a, b)
+        try: got = dict(Effect(compile_fx(fx, text=t)).shaders())[shader]
+        except RuntimeError as x: return 10**6, label, [str(x)]
+        d = list(difflib.unified_diff(target, body(got), 'original', label, lineterm='', n=1))
+        return 0 if got == want else 1 + sum(x[0] in '+-' for x in d[2:]), label, d
+    with ThreadPoolExecutor() as ex: res = sorted(ex.map(run, [('(unchanged)', [])] + list(variants.items())), key=lambda r: r[0])
+    for n, label, d in res: print('%7s  %s%s' % ('error' if n == 10**6 else n, label, '  ' + d[0][:200] if n == 10**6 else ''))
+    if res[0][0] and show: print('\n'.join(res[0][2][:show]))
+    return res
+
+def main(argv):
+    if not argv or argv[0] not in ('status', 'similar', 'skeleton', 'asm', 'dump', 'compare', 'build'): raise SystemExit(__doc__)
+    cmd, args = argv[0], [a for a in argv[1:] if a not in ('-q', '-noasm')]
+    if cmd == 'status': return 0 if status() else 1
+    if not args: raise SystemExit(__doc__)
+    if cmd == 'build':
+        open(args[1], 'wb').write(compile_fx(args[0])); return 0
+    name, fx, fxo = locate(args[0])
+    if cmd == 'similar': similar(name)
+    elif cmd == 'dump': print(load(fxo).dump('-noasm' not in argv))
+    elif cmd == 'asm':
+        for c, names in unique_shaders(load(fxo)):
+            if len(args) > 1 and not any(args[1].lower() in n.lower() for n in names): continue
+            print('===== %s\n%s\n%s\n' % (', '.join(names), registers(c), '\n'.join(body(c))))
+    elif cmd == 'skeleton':
+        if os.path.exists(fx): raise SystemExit('%s already exists' % fx)
+        os.makedirs(os.path.dirname(fx), exist_ok=True)
+        open(fx, 'w').write(skeleton(load(fxo), name.split('/')[-1])); print('written', os.path.relpath(fx))
+    elif cmd == 'compare':
+        if not os.path.isfile(fx): raise SystemExit('no source yet: ' + fx)
+        return 0 if compare(fx, args[1] if len(args) > 1 else fxo, '-q' not in argv) else 1
+    return 0
+
 if __name__ == '__main__':
-    cmd, args = sys.argv[1], sys.argv[2:]
-    if cmd == 'dump': print(Effect(open(args[0], 'rb').read()).dump('-noasm' not in args))
-    elif cmd == 'build': open(args[1], 'wb').write(compile_fx(args[0]))
-    elif cmd == 'compare': sys.exit(0 if compare(args[0], args[1], '-q' not in args) else 1)
+    sys.exit(main(sys.argv[1:]))

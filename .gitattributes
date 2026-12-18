@@ -1,0 +1,5 @@
+# never convert line endings in compiled shaders
+*.fxo binary
+*.fx text
+*.py text
+*.md text
