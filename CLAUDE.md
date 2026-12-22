@@ -76,6 +76,9 @@ statement that uses it. If every `def` number is just shifted, ignore it until t
 | a literal sits in a later register although a slot is free | it was used as part of a `float2` / `float3` |
 | `(0, 1)` pair in the wrong place | comes from `sign`, `lit`, comparisons; or use `cond ? a : b` instead of `if`, or the reverse |
 | a variable that is always 1 or 0 | remove it completely, it can still move literals around |
+| a literal inside a product is allocated too early or too late | use parentheses: `a * (b * 0.05f)` and `a * b * 0.05f` give the same instructions but another literal order |
+| `(x * p) * 10` instead of `x * (10 * p)` | the compiler regroups scalar products; write the whole product as one vector: `float2 k = float2(10.0f * p.w, q.x); v = k * (spec * diff);` |
+| an output component (`oC0.w`) is written much earlier than in ours | assign that component first: `result.w = ...; result.xyz = ...;` |
 | `_pp` on a `dcl` | the pixel shader input is `half`, not `float` |
 | `declarations: DIFFER only in textual order` | a parameter must stand before or after a technique, as in the skeleton |
 
@@ -101,6 +104,11 @@ It prints the number of differing lines for each variant (0 = identical) and the
 | `dp4` with c0..c3 | `mul(v, World)` |
 | `mul` / `mad` / `mad` with three vectors | `mul(n, float3x3(T, B, N))`, or a colour matrix |
 | `dp3 x, x` + `rsq` + `mul`, or `nrm` | `normalize` |
+| `dp2add r, a, b, 0` | `dot` of two `float2` |
+| `mul r, a, a` / `mad` with `1 - k * (1 - d * d)` and a `sqrt` | `refract` |
+| `max` + `min` with two literals | `clamp` |
+| `texldb` | `tex2Dbias` / `texCUBEbias` |
+| `cmp` between `2 * a * b` and `1 - 2 * (1 - a) * (1 - b)` | overlay blend |
 | `rsq` + `rcp` | `sqrt` or `length` (`dp2add x, x, 0` first: `length` of a `float2`) |
 | `add_sat`, `mov_sat` | `saturate` |
 | `mul_sat` / `mad r, t, -2, 3` / `mul t, t` / `mul` | `smoothstep`; the first factor is `1 / (b - a)` |
@@ -127,6 +135,10 @@ Read constant components carefully: `c10.z` is the third value of that `def` lin
 | the same without normal map or shadow | `shoe_lod.fx` |
 | cloth weave, decals, numbers, name arc | `jersey.fx` |
 | expression wrinkles | `face.fx` |
+| hair strand highlights (Kajiya-Kay), overlay colour, rim light | `hair.fx` |
+| skinning with an extra world matrix | `benchplayer_skinned.fx` |
+| static object with `World` matrix, normal map, overlay colour | `trophy_plastic.fx` |
+| anisotropic highlight, metal reflection, refraction | `trophy_ribbon.fx`, `trophy_metal.fx`, `trophy_glass.fx` |
 | stadium objects with a baked light map | `env_Diff.fx` |
 | lightmap encoding, screen space shadow | `hdr_pitch.fx` |
 | full screen pass | `pitchlines.fx` |
@@ -167,8 +179,8 @@ Everybody has write access and pushes directly to `main`. The tool does the revi
 
 | Family | Effects | Who |
 |---|---|---|
-| characters | `eye*` `hair*` `benchplayer*` `slc_character*` |  |
-| trophies | `trophy*` `wipe_trophy*` |  |
+| characters | `eye*` `hair*` `benchplayer*` `slc_character*` | done |
+| trophies | `trophy*` `wipe_trophy*` | done |
 | stadium | `env_*` |  |
 | ad boards, screens | `adboard*` `jumbotron` |  |
 | crowd | `crowd*` |  |
