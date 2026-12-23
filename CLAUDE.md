@@ -79,7 +79,31 @@ statement that uses it. If every `def` number is just shifted, ignore it until t
 | a literal inside a product is allocated too early or too late | use parentheses: `a * (b * 0.05f)` and `a * b * 0.05f` give the same instructions but another literal order |
 | `(x * p) * 10` instead of `x * (10 * p)` | the compiler regroups scalar products; write the whole product as one vector: `float2 k = float2(10.0f * p.w, q.x); v = k * (spec * diff);` |
 | an output component (`oC0.w`) is written much earlier than in ours | assign that component first: `result.w = ...; result.xyz = ...;` |
-| `_pp` on a `dcl` | the pixel shader input is `half`, not `float` |
+| the original computes two products again that ours shares (or the reverse) | swap the order of the two statements that use them, for example the two colours of a `lerp` |
+| `mul` + `add` on a vector where ours has one `mad` | compute the components in separate statements, then add the vector |
+| `mad r, c#, r#.x, ...` instead of `mad r, r#.x, c#, ...` in a colour matrix | write the sum: `A.xyz * m.x + B.xyz * m.y + C.xyz * m.z` instead of `mul(m, float3x3(A, B, C))` |
+| `mul` + `lrp` where ours has two `mad` (or the reverse) | write the blend out: `t * b + (1.0f - t) * a` instead of `lerp(a, b, t)` |
+| everything matches except the order of two `def` vectors | `x * (1.0f / 23.0f)` instead of `x / 23.0f`, or a `static const` for the literal that comes first |
+| `if_lt` ... `else` ... `endif` stays in the code | a normal `if` / `else if` chain that fills one result variable; early `return`s give other code |
+| `def` with `(0, 1)` comes first although an earlier instruction uses another literal | compute the value into a variable before that statement (`float3 pos = ...;`) and assign the output (`OUT.position = ...`) after it |
+| literals that the compiler merged itself (`1.99999988`, `0.0795774758`) sit in the first instead of the last `def`, or the reverse | assign the components in another order, or swap the calls of the function that contains them |
+| a function is called several times and only one of the calls has a swapped operand | put one factor into a variable: `float size = 2.0f - u; ... 1.5f * size * h` |
+| `same instructions, different constant table` | a parameter has its own type entry: declare it `const` (seen on `LUMINANCE_VECTOR` and `gRenderXform`), or a sampler was bound by hand: `sampler2D sampler0 : MATERIAL : register(s0) < ... >` |
+| `undeclared identifier` for a parameter that must stand behind the technique | write a prototype of the entry point before the technique and the functions behind the parameter, see `covmap_lmgfinal.fx` |
+| a `clip` calculation is merged with the first texture coordinate, or the reverse | move the `clip` behind the texture samples, or before them |
+| products of `f` and `1 - f` are expanded or repeated | keep the weights in one vector and use swizzles, see `filter_solid` in `lightmapgen_dir.fx` |
+| a `1` stands alone in its own `def` although another one has room | it was part of a vector: `float3(1.0f, 1.0f, 1.0f) - x`; the same for `0`: `float2(0.0f, 0.0f)` as uv |
+| `-0` in a `def` | a vector was subtracted: `x - float4(0.75f, 0.5f, 0.25f, 0.0f)` |
+| `mul r, a, a` + `add` where ours has `dp2add` | store the square first: `float2 s = p * p; sqrt(s.x + s.y)` |
+| `mul r, r, 0.5` followed by `mad` with `(1, -1)` and `0.5` | write the components separately: `float2(p.x * 0.5f + 0.5f, 0.5f - p.y * 0.5f)` |
+| all instructions match, only `def` registers are numbered or packed differently | try the equivalent spellings of every optional factor: `if (b) x = m;`, `if (b) x *= m;`, `x *= b ? m : 1.0f;`, `x = b ? x * m : x;`, and other places for the statement that writes the uv |
+| all instructions match, only two whole `def` vectors are swapped | store literal factors in `float` variables (`float k = 11.0f; frac(s * k)`) and move the statement that writes an output, both together, see `random4` and `OUT.uv` in `lynxZFeather.fx` |
+| `def` constants of folded products differ in the last digit | the source literals had more digits: find decimals that fit all products together, see `random4` in `lynx.fx` |
+| `if b0` ... `endif` or `if_lt` in the original, ours has no branch | `[branch] if (...)` |
+| the original has no branch, ours has `if b0` | compute the value before the `if` and only apply it inside |
+| the vertical part of a vector is negated through a second `mov r.zw, -r.xy` | `float3(c.x, -c.x, -c.x) * right + float3(c.y, -c.y, c.y) * up` with `right` and `up` as variables |
+| `mov r, -12000` and later `-r` instead of `12000` | `static const` vector plus a second vector: `box + float3(0.0f, h, 0.0f)` |
+| `_pp` on a `dcl` or an instruction | the pixel shader input or the variable is `half`, not `float` |
 | `declarations: DIFFER only in textual order` | a parameter must stand before or after a technique, as in the skeleton |
 
 Test several ideas at once instead of one after another. Save as `scratch/try.py` and run `python scratch/try.py`:
@@ -96,6 +120,10 @@ fxtool.try_variants('ball', {
 ```
 
 It prints the number of differing lines for each variant (0 = identical) and the diff of the best one.
+Test edits in pairs too: in `lynxZFeather.fx` each of the two needed edits alone made the result worse (15 differing lines instead of 4), both together gave 0.
+When only the statement order is open, generate the variants with `itertools.permutations` and stop after a time limit.
+In an effect with many techniques, let every variant also replace the technique list by the one technique you test: much faster.
+For long shaders, compare twice: once as is, and once with the literal registers replaced by their values. The second number shows if the code itself is right.
 
 ## Common patterns
 
@@ -118,6 +146,21 @@ It prints the number of differing lines for each variant (0 = identical) and the
 | `x * (x > 0)`, then a `pow` switched by a second `cmp` | `lit(NdotL, NdotH, power)` |
 | `dp3` / `add r, r, r` / `mad` | `reflect` |
 | `0.0208350997, -0.0851330012, ...` | `atan` |
+| `0.159154937, 0.5` / `frc` / `6.28318548, -3.14159274` / `sincos` | `sin` or `cos`; `sincos r.x` is the cosine, `r.y` the sine |
+| `sge` / `rcp` / `frc` with a large literal `n` and `-2 * n` | `(int)x % n` |
+| `dsx`, `dsy` | `ddx`, `ddy` |
+| `frc` of `x_abs` / `sge x, -x` / `lrp r, -r` | `fmod(x, n)` |
+| `mul r, a.yzx, b.zxy` + `mad` with `-r` | `cross` |
+| vertex shader: two `slt` of `x` and `-x`, then `add` | `sign(x)` |
+| `sincos` with a polynomial `-2.52e-007, 2.47e-005, -0.00138, 0.0416, -0.5` | `sin` or `cos` of a vector (`+ 0.25` first: `sin`) |
+| `-0.0187292993, 0.0742610022, -0.212114394, 1.57072878` with a square root | `acos` |
+| `frac(x) + frac(x * k1) + ...`, then `frac` | pseudo random number from a seed |
+| `frc r, -x` + `add` on `depth - texture` | `ceil(depth - d)`: shadow test, 1 = in shadow |
+| vertex shader 2.0: `mul r, x, x`, then `slt -r, r` | `x != 0` |
+| `(1, 1, 1, x)` from one channel | `float4(1.0f, 1.0f, 1.0f, tex.x)`: font or mask texture |
+| `1.1641444, 1.5957862, -0.39, -0.81, 2.0178` | video colours (YUV) to RGB |
+| array index: `mova a0, v#` directly / with `frc` / with `slt` + `frc` | the input is `int` or `uint` / `floor(x)` / `(int)x` |
+| `frc` + `mul` + `frc` without `sge` | `%` on a `uint` |
 | `0.299, 0.587, 0.114` | luminance |
 | `texkill` | `clip` |
 | `x * x` after a texture, `sqrt` at the end | textures and output use gamma 2.0 |
@@ -140,8 +183,28 @@ Read constant components carefully: `c10.z` is the third value of that `def` lin
 | static object with `World` matrix, normal map, overlay colour | `trophy_plastic.fx` |
 | anisotropic highlight, metal reflection, refraction | `trophy_ribbon.fx`, `trophy_metal.fx`, `trophy_glass.fx` |
 | stadium objects with a baked light map | `env_Diff.fx` |
+| the same with point lights, coefficient map, cube map, bump map | `env_DiffCoeffCubicEnvBump.fx` |
+| animated texture frames, scrolling | `env_tanimFrame.fx`, `env_tanimScroll.fx` |
+| confetti and streamers: three mask colours, waving vertices | `env_tanimConfetti.fx`, `env_tanimStreamer.fx` |
+| instanced meshes, billboards from a `uint` corner index | `crowd3d_body.fx`, `crowd_billboard_dynamic.fx` |
+| LED pattern, big screen | `adboarddigitalambient.fx`, `jumbotron.fx` |
+| ad board rows, mip level by hand | `env_PowerRing.fx`, `env_PowerRingGlow.fx` |
 | lightmap encoding, screen space shadow | `hdr_pitch.fx` |
-| full screen pass | `pitchlines.fx` |
+| waving cloth and its pole | `flag.fx`, `pole.fx` |
+| grass blades, one light on top of the coverage map | `3dfingrass.fx`, `goalbase.fx` |
+| depth pass with and without skinning, alpha test, shadow map for hair | `zpass.fx`, `shadowmap.fx` |
+| projected character shadow | `character_shadow.fx` |
+| key light + environment light on a static object with coefficient map | `wipe_diffcoeffenvbump.fx` |
+| full screen pass | `pitchlines.fx`, `bloom.fx` |
+| many techniques that switch the same effects on and off: `uniform bool` arguments | `combiners.fx` |
+| particles: age, colour and size ramps, random numbers, wrapping around the camera, stretched quads, animated textures | `lynx.fx` (everything as runtime switch), `skyfireworks_pclGroup_burst.fx` (short version) |
+| ribbons, streamers, light beams, lens flares | `lynxRibbon.fx`, `lynxStreamers.fx`, `lynxVbeam.fx`, `lynxGlare.fx` |
+| shadow filter with 4 x 4 samples and bilinear edges, also for transparent objects; sun and spot light | `lightmapgen_dir.fx`, `lightmapgen_spot.fx` |
+| light of rectangular lamps, many point lights in a loop | `lightmapgen_area.fx`, `lightmapgen_point.fx` |
+| light map colour grading, RGBM encoding, masked blur, filling empty texels | `lightmapgen_final.fx`, `lightmapgen_post.fx` |
+| user interface, fonts, stereo depth, video | `shaderboot/adaptFixedShader.fx`, `shaderboot/adaptEATextFontShader.fx`, `shaderboot/adaptYuvShader.fx` |
+| blur and downsample filters | `resample.fx`, `dof.fx` |
+| position from depth, movement since the last frame | `depthcolourcube.fx`, `motionblur.fx` |
 
 ## Rules
 
@@ -181,17 +244,17 @@ Everybody has write access and pushes directly to `main`. The tool does the revi
 |---|---|---|
 | characters | `eye*` `hair*` `benchplayer*` `slc_character*` | done |
 | trophies | `trophy*` `wipe_trophy*` | done |
-| stadium | `env_*` |  |
-| ad boards, screens | `adboard*` `jumbotron` |  |
-| crowd | `crowd*` |  |
-| particles | `lynx*` `raindrops` |  |
-| confetti, fireworks | `confetti*` `skyfireworks*` |  |
-| light map generation | `lightmapgen_*` `covmap*` |  |
-| post processing | `autoexp` `bloom` `lumbloom` `*colourcube` `combiners` `vignette` `dof` `motionblur` `final` `resample` `rectilineardistortion` `glare_occlusion` `missingblue` `uvoffset` `texcomp` |  |
-| shadows, depth | `shadowmap*` `character_shadow*` `zpass*` `depth_mrt` |  |
-| pitch and objects | `hdr_pitchnoline` `3dfingrass` `goal*` `*pole` `*flag` `skydome` |  |
-| transitions | `wipe_*` (without trophies) |  |
-| engine | `shaderboot/*` |  |
+| stadium | `env_*` | done |
+| ad boards, screens | `adboard*` `jumbotron` | done |
+| crowd | `crowd*` | done |
+| particles | `lynx*` `raindrops` | done |
+| confetti, fireworks | `confetti*` `skyfireworks*` | done |
+| light map generation | `lightmapgen_*` `covmap*` | done |
+| post processing | `autoexp` `bloom` `lumbloom` `*colourcube` `combiners` `vignette` `dof` `motionblur` `final` `resample` `rectilineardistortion` `glare_occlusion` `missingblue` `uvoffset` `texcomp` | done |
+| shadows, depth | `shadowmap*` `character_shadow*` `zpass*` `depth_mrt` | done |
+| pitch and objects | `hdr_pitchnoline` `3dfingrass` `goal*` `*pole` `*flag` `skydome` | done |
+| transitions | `wipe_*` (without trophies) | done |
+| engine | `shaderboot/*` | done |
 
 - **Only byte-identical files go to `main`.** Push often, a finished file does not have to wait for its family.
 - **Stuck on the last lines?** Push the unfinished file to your own branch and ask the others: a second pair of eyes often finds it.

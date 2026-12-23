@@ -1,0 +1,215 @@
+// skyfireworks_pclGroup_burstdisc.fx
+// build: fxc /T fx_2_0 /Op /Gec (9.29.952.3111) - output is byte-identical to the FIFA 14 .fxo
+
+float3 cameraPosition : PARTICLE;
+float fZBias : PARTICLE;
+float4 vPivotShift : PARTICLE;
+int iScreenSpace : PARTICLE;
+float fRenderSimpleAlpha : PARTICLE;
+int ageMax : PARTICLE;
+int timeNow : PARTICLE;
+float fTimeSpeed : PARTICLE;
+float fAgeWarp : PARTICLE;
+float3 stretch : PARTICLE;
+float3 dimensions : PARTICLE;
+float fCameraPush : PARTICLE;
+float fFadeDistance : PARTICLE;
+int iAnimTextureMode : PARTICLE;
+int iAnimTextureCount : PARTICLE;
+int iAnimTextureRows : PARTICLE;
+float fAnimTextureSpeed : PARTICLE;
+int iAnimTextureRandomStart : PARTICLE;
+float4 vColorMult : PARTICLE;
+float4 vColorMultSpread : PARTICLE;
+float4 vColorRamp[4] : PARTICLE;
+float4 vColorRampTimes : PARTICLE;
+float fSizeMultX : PARTICLE;
+float fSizeMultY : PARTICLE;
+float4 vSizeRamp : PARTICLE;
+float4 vSizeRampTimes : PARTICLE;
+float4 vLightPosition : PARTICLE;
+float4 vLightColor : PARTICLE;
+float fLightRadius : PARTICLE;
+float fLightFalloff : PARTICLE;
+float4x4 gWorldXform : WORLD;
+float4x4 gViewXform : VIEW;
+float4x4 gProjectionXform : PROJECTION;
+float4x4 gWorldViewXform : WORLDVIEW;
+float4x4 gWorldViewProjectionXform : WORLDVIEWPROJECTION;
+float4x4 gWorldITXform : WORLDIT;
+float4x4 gViewITXform : VIEWIT;
+float4x4 gProjectionInverse : PROJECTIONINV;
+float4x4 gViewInverse : VIEWINVERSE;
+string MatrixOrder = "gl";
+
+texture texture0 : PARTICLE < string name = "white.dds"; >;
+sampler textureSampler : PARTICLE < string Texture = "texture0"; string name = "white.dds"; > = sampler_state
+{
+    AddressU = Wrap;
+    AddressV = Wrap;
+    BorderColor = 0;
+    MinFilter = Linear;
+    MagFilter = Linear;
+    MipFilter = Linear;
+    MipMapLodBias = -1.0f;
+    MaxMipLevel = 0;
+    MaxAnisotropy = 1;
+    AddressW = Wrap;
+    Texture = <texture0>;
+};
+
+struct VS_INPUT
+{
+    float4 position : POSITION; // w = size
+    float4 rotation : TEXCOORD0; // xyz = angles or direction, w = time of birth, also the seed of the random numbers
+    float4 uv : TEXCOORD1;
+};
+
+struct VS_OUTPUT
+{
+    float4 position : POSITION;
+    float4 uv : TEXCOORD1;
+    float4 color : TEXCOORD3;
+};
+
+// four pseudo random numbers -0.5..0.5
+float4 random4(float seed)
+{
+    float4 s = seed * float4(1.0f, 2.1902876f, 3.0987134f, 5.9078231f);
+    float4 sum = frac(s);
+    sum += frac(s * 0.017671635f);
+    sum += frac(s * 0.12389707f);
+    sum += frac(s * 1.32098743f);
+    sum += frac(s * 11.0798402f);
+    sum += frac(s * 125.019386f);
+    return frac(sum) - 0.5f;
+}
+
+// age 0..1; without ageMax all particles share a repeating time
+float particle_age(float birth)
+{
+    float age;
+    if (ageMax > 0.00001f)
+        age = (timeNow - birth) / ageMax;
+    else
+        age = fmod(timeNow * fTimeSpeed, 1.0f);
+    return pow(abs(age), fAgeWarp);
+}
+
+// four colours, vColorRampTimes = their times
+float4 color_ramp(float age)
+{
+    int i = 2;
+    float t = (age - vColorRampTimes.z) / (vColorRampTimes.w - vColorRampTimes.z);
+    if (age < vColorRampTimes.z)
+    {
+        i = 1;
+        t = (age - vColorRampTimes.y) / (vColorRampTimes.z - vColorRampTimes.y);
+    }
+    if (age < vColorRampTimes.y)
+    {
+        i = 0;
+        t = (age - vColorRampTimes.x) / (vColorRampTimes.y - vColorRampTimes.x);
+    }
+    return lerp(vColorRamp[i], vColorRamp[i + 1], t);
+}
+
+// four sizes, vSizeRampTimes = their times
+float size_ramp(float age)
+{
+    float size = lerp(vSizeRamp.z, vSizeRamp.w, (age - vSizeRampTimes.z) / (vSizeRampTimes.w - vSizeRampTimes.z));
+    if (age < vSizeRampTimes.z)
+        size = lerp(vSizeRamp.y, vSizeRamp.z, (age - vSizeRampTimes.y) / (vSizeRampTimes.z - vSizeRampTimes.y));
+    if (age < vSizeRampTimes.y)
+        size = lerp(vSizeRamp.x, vSizeRamp.y, (age - vSizeRampTimes.x) / (vSizeRampTimes.y - vSizeRampTimes.x));
+    return size;
+}
+
+// corner of a quad with the given size that is rotated by three angles
+float3 rotated_corner(float2 uv, float size, float3 angles)
+{
+    float3 s, c;
+    sincos(angles, s, c);
+    float2 corner = (vPivotShift.xy + uv - 0.5f) * size;
+    float3 right = float3(c.x * c.y, s.x * c.y, s.y);
+    float3 up = float3(c.x * s.y * s.z - s.x * c.z, s.x * s.y * s.z + c.x * c.z, c.y * s.z);
+    return float3(corner.x, -corner.x, -corner.x) * right + float3(corner.y, -corner.y, corner.y) * up;
+}
+
+VS_OUTPUT vs_main(VS_INPUT IN)
+{
+    VS_OUTPUT OUT;
+    float age = particle_age(IN.rotation.w);
+    float4 color = color_ramp(age);
+    color = vColorMult * color;
+    color += random4(IN.rotation.w) * vColorMultSpread;
+
+    float3 worldPos = mul(gWorldXform, float4(IN.position.xyz, 1.0f)).xyz;
+
+    // fades out close to the camera
+    float dist = length(cameraPosition - worldPos);
+    float fade = saturate((dist - fFadeDistance) / fFadeDistance);
+    color.w *= fade;
+
+    float3 offset = rotated_corner(IN.uv.xy, size_ramp(age), IN.rotation.xyz) * fade;
+    float size = length(gWorldXform[0].xyz) * IN.position.w;
+    float3 viewPos = lerp(mul(gViewXform, float4(worldPos, 1.0f)).xyz, worldPos, iScreenSpace);
+    viewPos += size * offset;
+
+    OUT.position = mul(gProjectionXform, float4(viewPos, 1.0f));
+    OUT.position.z -= fZBias;
+    OUT.uv = float4(IN.uv.xyz, 1.0f);
+    OUT.color = color;
+    return OUT;
+}
+
+float4 ps_alpha(VS_OUTPUT IN) : COLOR
+{
+    return tex2D(textureSampler, IN.uv.xy) * IN.color;
+}
+
+// alpha = largest channel
+float4 ps_additive(VS_OUTPUT IN) : COLOR
+{
+    float4 color = tex2D(textureSampler, IN.uv.xy) * IN.color;
+    color.xyz *= color.w;
+    color.w = max(color.x, max(color.y, color.z));
+    return color;
+}
+
+technique AlphaBlend
+{
+    pass Pass0
+    {
+        AlphaTestEnable = true;
+        AlphaRef = 1;
+        AlphaFunc = Greater;
+        AlphaBlendEnable = true;
+        SrcBlend = SrcAlpha;
+        DestBlend = InvSrcAlpha;
+        CullMode = None;
+        ZEnable = true;
+        ZWriteEnable = false;
+        ZFunc = LessEqual;
+        VertexShader = compile vs_3_0 vs_main();
+        PixelShader = compile ps_3_0 ps_alpha();
+    }
+}
+technique AdditiveBlend
+{
+    pass Pass0
+    {
+        AlphaTestEnable = true;
+        AlphaRef = 1;
+        AlphaFunc = Greater;
+        AlphaBlendEnable = true;
+        SrcBlend = One;
+        DestBlend = One;
+        CullMode = None;
+        ZEnable = true;
+        ZWriteEnable = false;
+        ZFunc = LessEqual;
+        VertexShader = compile vs_3_0 vs_main();
+        PixelShader = compile ps_3_0 ps_additive();
+    }
+}
