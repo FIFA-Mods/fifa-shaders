@@ -1,0 +1,656 @@
+// shorts_lod.fx
+// build: tools/fxtool.py build (D3DCompiler_46) - output is byte-identical to the FIFA 16 .fxo
+
+string MatrixOrder = "gl";
+
+SamplerState Sampler_LinearWrap = sampler_state
+{
+    MinFilter = Linear;
+    MagFilter = Linear;
+    MipFilter = Linear;
+    AddressU = Wrap;
+    AddressV = Wrap;
+};
+
+SamplerState Sampler_AnisoWrap = sampler_state
+{
+    MinFilter = Anisotropic;
+    MagFilter = Linear;
+    MipFilter = Linear;
+    AddressU = Wrap;
+    AddressV = Wrap;
+    MaxAnisotropy = 2;
+};
+
+SamplerState Sampler_LinearBorder = sampler_state
+{
+    MinFilter = Linear;
+    MagFilter = Linear;
+    MipFilter = Linear;
+    AddressU = Border;
+    AddressV = Border;
+};
+
+SamplerState Sampler_LinearClamp = sampler_state
+{
+    MinFilter = Linear;
+    MagFilter = Linear;
+    MipFilter = Linear;
+    AddressU = Clamp;
+    AddressV = Clamp;
+};
+
+SamplerState Sampler_PointWrap = sampler_state
+{
+    MinFilter = Point;
+    MagFilter = Point;
+    MipFilter = Point;
+    AddressU = Wrap;
+    AddressV = Wrap;
+};
+
+SamplerState Sampler_PointClamp = sampler_state
+{
+    MinFilter = Point;
+    MagFilter = Point;
+    MipFilter = None;
+    AddressU = Clamp;
+    AddressV = Clamp;
+};
+
+cbuffer GenericCB_SHARED : register(b0)
+{
+    float4x4 ViewProjection;
+    float4x4 ViewInverse;
+    float4 EyePt;
+    float4 Time : Time = { 0.0f, 0.0f, 0.0f, 0.0f };
+};
+
+cbuffer GenericPerDrawCallCB_SHARED : register(b1)
+{
+    float4x4 WorldViewProjection : WorldViewProjection;
+    float4x4 World : World;
+};
+
+cbuffer CharacterPerFrame
+{
+    float4x4 LightViewProj1;
+    float4 jersey_wrinkle_blend_weights;
+    float4 jersey_wrinkle_blend_weight_sub;
+    float4 shorts_wrinkle_blend_weights;
+    float4 shorts_wrinkle_blend_weight_sub;
+    float4 eyeUV;
+    float4 head_wrinkle_blend0 = { 0.2f, 0.2f, 0.2f, 0.2f };
+    float4 head_wrinkle_blend1 = { 0.2f, 0.2f, 0.2f, 0.2f };
+    float4 head_wrinkle_blend2 = { 0.2f, 0.2f, 0.2f, 0.2f };
+    float4 FadeColor;
+    float4 offsetsize = { 0.0f, 0.0f, 1.0f, 1.0f };
+    float4 DirtIntensityBody = { 0.0f, 0.0f, 0.0f, 0.0f };
+    float4 DirtIntensityFoot = { 0.0f, 0.0f, 0.0f, 0.0f };
+    float4 jerseyPullDisplacement = { 0.0f, 0.0f, 0.0f, 0.0f };
+    float3 facePos;
+    float Transparency;
+    float jersey_wrinkle_map_selector = 3.0f;
+    float shorts_wrinkle_map_selector = 3.0f;
+    float jerseyPullIndex;
+    float WetAmount;
+    int selfShadowEnable;
+    uint playerIndex;
+    int isOnBench = 0;
+};
+
+cbuffer PerStadium < string UNMANAGED = "true"; >
+{
+    int bakingLightprobe = 0;
+    int hwLevelOfDetails = 3;
+    int pitchSprayEnabled = 1;
+};
+
+cbuffer CoverageMap < string MATERIAL = "true"; >
+{
+    float4 coveragemap_param_0 : global = { 0.0f, 1.0f, 0.0f, 0.0f };
+    float4 coveragemap_param_1 : global = { 1.0f, 1.0f, 0.0f, 0.0f };
+};
+
+float4 envLgt_param_0 = { 50.0f, 0.0065f, 0.0001f, 1.136f };
+float4 envLgt_param_1 = { 0.0f, 0.036f, -3.0f, 155.8f };
+float4 keyLgt_param_0 = { -1.0f, 1.0f, 0.0f, 0.0f };
+float4 keyLgt_param_1 = { 1.0f, 1.0f, 1.0f, 1.156f };
+float4 keyLgt_param_2 = { 1.0f, 1.0f, 1.0f, 1.0f };
+float4 keyLgt_param_3 = { 0.039f, 1.212f, 0.0f, 39.61f };
+float4 mtl_param_0 = { 0.82f, 0.38294f, 0.38294f, 0.0f };
+float4 mtl_param_1 = { 1.247f, 0.4416f, 0.0f, 0.0f };
+float4 mtl_param_2 = { 46.36f, 0.2727f, 1.0f, 1.0f };
+float4 shadow_param_0 = { 1.0f, 0.017f, 0.0f, 0.0f };
+float enableSelfShadowing : global = 0.0f;
+float4 customColorPri : global = { 1.0f, 0.0f, 0.0f, 1.0f };
+float4 customColorSec : global = { 0.0f, 1.0f, 0.0f, 1.0f };
+float4 customColorTer : global = { 0.0f, 0.0f, 1.0f, 1.0f };
+float4 shorts_decalBounds : global = { 1.0f, 1.0f, 1.0f, 1.0f };
+float4 shorts_frontNumTensBound : global = { 1.0f, 1.0f, 1.0f, 1.0f };
+float4 shorts_frontNumUnitsBound : global = { 1.0f, 1.0f, 1.0f, 1.0f };
+
+Texture2DArray dirtMapArray;
+
+float4 player_dirtColorDirt : global = { 0.374f, 0.272f, 0.155f, 1.0f };
+float4 player_dirtColorGrass : global = { 0.504f, 0.493f, 0.232f, 1.0f };
+float player_dirtColorOffset : global = 0.0f;
+
+Texture2D dirtMaskTexture;
+Texture2D diffuseTexture;
+Texture2D coeffMap;
+Texture2D normalMap;
+TextureCube envDiffuseTexture;
+TextureCube cubicEnvMap;
+TextureCube envSpecTexture;
+Texture2D tex_decalmap;
+Texture2D numberTens;
+Texture2D numberUnits;
+Texture2DArray weavePatternNormalMap;
+Texture2DArray weavePatternAOMap;
+Texture2D occlusionMap_dry;
+Texture2D occlusionMap_wet;
+
+float lgtMap_useDynamicEncoding : global = 1.0f;
+
+Texture2DArray coverageMap;
+Texture2DArray wrinkleMap;
+
+float4 PixelOutputConstants = { 1.0f, 1.0f, 1.0f, 1.0f };
+
+Texture2D SkinningTexture;
+
+float2 fresnelCore_KeyEnv = { 0.3f, 0.1f };
+float2 diffuseSpecTextureBias = { 2.0f, -2.0f };
+float specReflBias = 0.5f;
+float2 ambientMinDifSpec = { 0.25f, 0.5f };
+float2 specCubeMAdd;
+float2 specCubeFresnelMAdd;
+float fresnelBias;
+
+cbuffer DebugData
+{
+    float4 clothColor = { 1.0f, 1.0f, 1.0f, 1.0f };
+};
+
+float metallic = 0.0f;
+float roughness = 1.0f;
+float min_roughness = 0.0f;
+float specular = 1.0f;
+float bumpiness = 1.0f;
+float aoScale = 1.0f;
+float fakeAOScale = 1.0f;
+float4 primeSpecColor;
+
+cbuffer GenericLightingCB_SHARED : register(b3)
+{
+    float4x4 shadowMapLightViewProj;
+    float4 sun_direction;
+    float4 sun_color;
+    float4 back_light_color;
+    float benchplayerShadowAO;
+    int hasRadiosity;
+    int debug;
+};
+
+Texture2D stadiumShadowMap;
+
+// ambient light as spherical harmonics, 9 coefficients per colour
+struct SH_DATA
+{
+    float r[9];
+    float g[9];
+    float b[9];
+    float unused;
+};
+StructuredBuffer<SH_DATA> in_sh_data;
+Texture1DArray skin_indirect_brdf;
+TextureCube INDIRECT_DIFFUSE_TEXTURE;
+
+SamplerState INDIRECT_DIFFUSE_SAMPLER = sampler_state
+{
+    MinFilter = Linear;
+    MagFilter = Linear;
+    MipFilter = Linear;
+    AddressU = Clamp;
+    AddressV = Clamp;
+};
+
+TextureCube INDIRECT_SPECULAR_TEXTURE;
+
+SamplerState INDIRECT_SPECULAR_SAMPLER = sampler_state
+{
+    MinFilter = Linear;
+    MagFilter = Linear;
+    MipFilter = Linear;
+    AddressU = Clamp;
+    AddressV = Clamp;
+};
+
+float weaveBumpiness = 0.3f;
+float albedoScale = 1.0f;
+float backFaceFade = 0.2f;
+float perturb_scale = 1.0f;
+float perturb_diffuse = 0.002f;
+float perturb_crest = 0.002f;
+float perturb_name = 0.002f;
+float perturb_numbers = 0.002f;
+
+struct VS_INPUT
+{
+    float3 position : POSITION0;
+    float4 normal : NORMAL0;
+    float4 tangent : TANGENT0;
+    float2 uv : TEXCOORD0;
+    uint4 blendIndices : BLENDINDICES0;
+    float4 blendWeight : BLENDWEIGHT0;
+};
+
+struct VS_OUTPUT
+{
+    float3 normal : TEXCOORD0;
+    float3 view : TEXCOORD1;
+    float4 worldPos : TEXCOORD2;
+    float2 uv : TEXCOORD3;
+    float3 tangent : TEXCOORD4;
+    float3 binormal : TEXCOORD5;
+    float4 position : SV_POSITION;
+};
+
+// SkinningTexture has one line per player and three texels per bone
+float4x3 bone_matrix(uint bone)
+{
+    float3x4 m;
+    m[0] = SkinningTexture.Load(int3(bone * 3, playerIndex, 0));
+    m[1] = SkinningTexture.Load(int3(bone * 3 + 1, playerIndex, 0));
+    m[2] = SkinningTexture.Load(int3(bone * 3 + 2, playerIndex, 0));
+    return transpose(m);
+}
+
+float4x3 skin_matrix(uint4 index, float4 weight)
+{
+    float4x3 m = bone_matrix(index.x) * weight.x + bone_matrix(index.y) * weight.y
+               + bone_matrix(index.z) * weight.z + bone_matrix(index.w) * weight.w;
+    return m / (weight.x + weight.y + weight.z + weight.w);
+}
+
+VS_OUTPUT vs_main(VS_INPUT IN)
+{
+    VS_OUTPUT OUT;
+    float4x3 m = skin_matrix(IN.blendIndices, IN.blendWeight);
+    float3 position = mul(float4(IN.position, 1.0f), m);
+    float3 normal = mul(IN.normal.xyz, (float3x3)m);
+    float3 tangent = mul(IN.tangent.xyz, (float3x3)m);
+
+    OUT.normal = normal;
+    OUT.view = normalize(EyePt.xyz - position);
+    float4 pos = float4(position, 1.0f);
+    OUT.worldPos = pos;
+    OUT.uv = IN.uv;
+    OUT.tangent = tangent;
+    OUT.binormal = cross(normal, tangent);
+    OUT.position = mul(pos, WorldViewProjection);
+    return OUT;
+}
+
+// simulated cloth: the vertices are already in world space
+struct VS_INPUT_CLOTH
+{
+    float3 position : POSITION0;
+    float4 normal : NORMAL0;
+    float4 tangent : TANGENT0;
+    float2 uv : TEXCOORD0;
+};
+
+VS_OUTPUT vs_cloth(VS_INPUT_CLOTH IN)
+{
+    VS_OUTPUT OUT;
+    OUT.normal = IN.normal.xyz;
+    OUT.view = normalize(EyePt.xyz - IN.position);
+    float4 pos = float4(IN.position, 1.0f);
+    OUT.worldPos = pos;
+    OUT.uv = IN.uv;
+    OUT.tangent = IN.tangent.xyz;
+    OUT.binormal = cross(IN.normal.xyz, IN.tangent.xyz);
+    OUT.position = mul(pos, WorldViewProjection);
+    return OUT;
+}
+
+struct VS_INPUT_DEBUG
+{
+    float3 position : POSITION0;
+    float4 normal : NORMAL0;
+};
+
+struct VS_OUTPUT_DEBUG
+{
+    float3 normal : TEXCOORD0;
+    float3 view : TEXCOORD1;
+    float4 worldPos : TEXCOORD2;
+    float3 tangent : TEXCOORD3;
+    float3 binormal : TEXCOORD4;
+    float4 position : SV_POSITION;
+};
+
+struct PS_INPUT_DEBUG
+{
+    float3 normal : TEXCOORD0;
+    float3 view : TEXCOORD1;
+    float4 worldPos : TEXCOORD2;
+    float3 tangent : TEXCOORD3;
+    float3 binormal : TEXCOORD4;
+    float4 position : SV_POSITION;
+    bool isFrontFace : SV_IsFrontFace;
+};
+
+VS_OUTPUT_DEBUG vs_cloth_debug(VS_INPUT_DEBUG IN)
+{
+    VS_OUTPUT_DEBUG OUT;
+    float3 normal = IN.normal.xyz;
+    OUT.normal = normal;
+    OUT.view = normalize(EyePt.xyz - IN.position);
+    float4 pos = float4(IN.position, 1.0f);
+    OUT.worldPos = pos;
+    OUT.tangent = normalize(cross(float3(0.0f, -1.0f, 0.0f), normal));
+    OUT.binormal = cross(normal, OUT.tangent);
+    OUT.position = mul(pos, WorldViewProjection);
+    return OUT;
+}
+
+float square(float x) { return x * x; }
+
+// ambient light from the direction n, band = cosine lobe divided by pi
+float3 sh_ambient(float3 n)
+{
+    static const float band[9] = { 1.0f, 2.0f / 3.0f, 2.0f / 3.0f, 2.0f / 3.0f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f };
+    float basis[9];
+    basis[0] = 0.2820948f;
+    basis[1] = -0.48860252f * n.y;
+    basis[2] = 0.48860252f * n.z;
+    basis[3] = -0.48860252f * n.x;
+    basis[4] = 1.0925485f * n.x * n.y;
+    basis[5] = -1.0925485f * n.y * n.z;
+    basis[6] = 0.9461747f * n.z * n.z - 0.31539157f;
+    basis[7] = -1.0925485f * n.x * n.z;
+    basis[8] = 0.54627424f * (n.x * n.x - n.y * n.y);
+    float3 light = 0.0f;
+    for (int i = 0; i < 9; i++)
+    {
+        float3 c = float3(in_sh_data[0].r[i], in_sh_data[0].g[i], in_sh_data[0].b[i]);
+        light.x += c.x * basis[i] * band[i];
+        light.y += c.y * basis[i] * band[i];
+        light.z += c.z * basis[i] * band[i];
+    }
+    return light;
+}
+
+// hides the seams between the faces of a blurred cube map
+float3 fix_cube_lookup(float3 v, float cubeSize, float lod)
+{
+    float scale = 1.0f - exp2(lod) / cubeSize;
+    float m = max(max(abs(v.x), abs(v.y)), abs(v.z));
+    if (abs(v.x) != m) v.x *= scale;
+    if (abs(v.y) != m) v.y *= scale;
+    if (abs(v.z) != m) v.z *= scale;
+    return v;
+}
+
+// Smith shadowing for one direction
+float smith(float cosine, float a2)
+{
+    return 2.0f / (1.0f + sqrt(1.0f + a2 * (1.0f - cosine * cosine) / (cosine * cosine)));
+}
+
+// GGX distribution
+float ggx(float NdotH, float a2)
+{
+    float d = max((NdotH * a2 - NdotH) * NdotH + 1.0f, 0.005f);
+    return a2 / (d * d);
+}
+
+// how clean this pixel is, 1 = no dirt. The mask divides the surface into four areas, "intensity" has the dirt of each
+float dirt_texture(float2 uv, float4 intensity)
+{
+    float mask = dirtMaskTexture.Sample(Sampler_PointWrap, uv).x;
+    float4 area;
+    area.x = step(0.75f, mask) - step(1.0f, mask);
+    area.y = step(0.5f, mask) - step(0.74f, mask);
+    area.z = step(0.25f, mask) - step(0.49f, mask);
+    area.w = step(0.01f, mask) - step(0.24f, mask);
+    float layer = dot(intensity, area) * 2.0f;
+    float next = trunc(layer + 1.0f);
+    float a = dirtMapArray.Sample(Sampler_LinearClamp, float3(uv, trunc(layer))).x;
+    float b = dirtMapArray.Sample(Sampler_LinearClamp, float3(uv, next)).x;
+    return lerp(a * a, b * b, frac(layer));
+}
+
+float3 dirt_color(float3 albedo, float clean)
+{
+    float3 dirt = player_dirtColorDirt.xyz * player_dirtColorDirt.xyz;
+    float3 grass = player_dirtColorGrass.xyz * player_dirtColorGrass.xyz;
+    float3 color = lerp(grass, dirt, 1.0f - saturate(clean * player_dirtColorOffset));
+    return max(albedo * color, float3(0.038f, 0.023f, 0.012f));
+}
+
+float4 to_linear(float4 color) { return float4(color.xyz * color.xyz, color.w); }
+
+// bounds: xy = upper left, zw = lower right corner of the area
+float2 bounds_uv(float2 uv, float4 bounds)
+{
+    return (uv - bounds.xy) / (bounds.zw - bounds.xy);
+}
+
+// 1 = lit, shadow of the stadium on the bench
+float bench_shadow(float3 worldPos)
+{
+    float4 p = mul(float4(worldPos, 1.0f), shadowMapLightViewProj);
+    p.xyz /= p.w;
+    float2 uv = p.xy * float2(0.5f, -0.5f) + 0.5f;
+    float depth = stadiumShadowMap.Sample(Sampler_PointWrap, uv).x;
+    return depth > max(p.z, 0.0f) ? 1.0f : 0.0f;
+}
+
+float3 unpack_normal(float2 n, float strength)
+{
+    return normalize(float3((n * 2.0f - 1.0f) * strength, 1.0f));
+}
+
+// turns the detail normal d into the direction of the normal n
+float3 combine_normals(float3 n, float3 d)
+{
+    return normalize(n.x * float3(d.z, d.y, -d.x) + n.y * float3(d.x, d.z, -d.y) + n.z * d);
+}
+
+float3 shade(VS_OUTPUT IN)
+{
+    // material: x = specular, y = weave pattern, z = roughness
+    float3 coeff = coeffMap.SampleBias(Sampler_AnisoWrap, IN.uv, 0.0f).xyz;
+
+    // weave of the fabric: xy = normal, z = occlusion
+    float3 weave = weavePatternNormalMap.Sample(Sampler_LinearWrap, float3(IN.uv * float2(80.0f, 32.0f), coeff.y * 3.0f)).xyz;
+    float3 weaveNormal = unpack_normal(weave.xy, weaveBumpiness);
+    float3 bump = unpack_normal(wrinkleMap.Sample(Sampler_LinearClamp, float3(IN.uv, shorts_wrinkle_map_selector)).xy, bumpiness);
+
+    float2 uvDiffuse = IN.uv + -bump.xy * perturb_diffuse * perturb_scale;
+    float2 uvCrest = IN.uv + -bump.xy * perturb_crest * perturb_scale;
+    float3 color = diffuseTexture.Sample(Sampler_LinearWrap, uvDiffuse).xyz;
+    // the texture contains the amounts of the three colours
+    float3 albedo = mul(color * color, float3x3(customColorPri.xyz, customColorSec.xyz, customColorTer.xyz));
+
+    // crest and number
+    float2 uvNumbers = IN.uv + -bump.xy * perturb_numbers * perturb_scale;
+    float4 decal = to_linear(tex_decalmap.Sample(Sampler_LinearBorder, bounds_uv(uvCrest, shorts_decalBounds)));
+    decal += to_linear(numberTens.Sample(Sampler_LinearBorder, bounds_uv(uvNumbers, shorts_frontNumTensBound)));
+    decal += to_linear(numberUnits.Sample(Sampler_LinearBorder, bounds_uv(uvNumbers, shorts_frontNumUnitsBound)));
+    albedo = lerp(albedo, decal.xyz, decal.w);
+
+    float clean = dirt_texture(uvDiffuse, DirtIntensityBody);
+    float3 dirtColor = dirt_color(albedo, clean);
+    float dirty = 1.0f - clean;
+    albedo = lerp(albedo, dirtColor, dirty) * albedoScale;
+
+    // dirt and print cover the weave
+    float cover = saturate(dirty * 0.75f + decal.w);
+    float3 detail = lerp(weaveNormal, bump, cover);
+    float weaveOcclusion = lerp(weave.z, 1.0f, cover);
+    float3 n = combine_normals(bump, detail);
+    n = normalize(mul(n, float3x3(IN.tangent, IN.binormal, IN.normal)));
+    float rough = roughness * coeff.z + dirty * 0.375f;
+    float spec = specular * coeff.x - dirty * 0.15f;
+    // the print is smoother than the fabric
+    rough = saturate(rough - decal.w * 0.2f);
+    spec = saturate(spec + decal.w * 0.1f);
+    rough = max(rough, 0.01f);
+
+    float3 sun = sun_color.xyz * sun_color.w;
+    float height = IN.worldPos.y * 0.005f;
+
+    // shadows: the stadium map covers 14000 x 14000 units around the centre
+    float shadow = square(square(coverageMap.Sample(Sampler_LinearClamp, float3(IN.worldPos.zx / 14000.0f + 0.5f, 1.0f)).w));
+    float occlusion = lerp(occlusionMap_dry.Sample(Sampler_LinearWrap, IN.uv).x, occlusionMap_wet.Sample(Sampler_LinearWrap, IN.uv).x, saturate(WetAmount));
+    float benchShadow = 1.0f;
+    [branch] if (isOnBench)
+        benchShadow = bench_shadow(IN.worldPos.xyz);
+    shadow *= benchShadow;
+
+    // ambient occlusion: texture, bench, darker near the ground where the surface points down
+    float ao = occlusion * lerp(benchplayerShadowAO, 1.0f, benchShadow);
+    float down = 1.0f - max(-IN.normal.y, 0.0f);
+    float open = min(lerp(down, 1.0f, min(height, 1.0f)), 1.0f);
+    float fakeOcclusion = saturate(1.0f - (1.0f - open) * fakeAOScale);
+    shadow *= weaveOcclusion;
+    ao *= fakeOcclusion;
+    ao *= weaveOcclusion;
+    ao = pow(abs(ao), aoScale);
+
+    float3 v = normalize(IN.view);
+    float3 l = normalize(-sun_direction.xyz);
+    float3 r = normalize(reflect(-v, n));
+    float3 h = normalize(l + v);
+
+    float3 ambient = sh_ambient(n);
+    float lod = sqrt(rough) * 4.0f;
+    float3 reflection = INDIRECT_SPECULAR_TEXTURE.SampleLevel(INDIRECT_SPECULAR_SAMPLER, fix_cube_lookup(r, 512.0f, lod), lod).xyz;
+
+    // sun: GGX distribution, Smith shadowing, Schlick fresnel
+    float NdotV = abs(dot(n, v)) + 0.00001f;
+    float NdotL = max(dot(l, n), 0.0f);
+    float LdotH = max(dot(l, h), 0.0f);
+    float NdotH = max(dot(n, h), 0.0f);
+    float a2 = square(rough * rough);
+    float distribution = ggx(NdotH, a2);
+    float shadowing = smith(NdotL, a2) * smith(NdotV, a2) / (4.0f * NdotV);
+    float3 f0 = lerp(0.16f * spec * spec, albedo, metallic);
+    float f90 = saturate(dot(f0, 0.33f) * 50.0f);
+    float f = 1.0f - LdotH;
+    f = square(f * f) * f;
+    float3 fresnel = f0 + (f90 - f0) * f;
+
+    float3 diffuseLight = sun * NdotL;
+    float3 specularLight = sun * distribution * shadowing;
+    float diffuseAmount = max(1.0f - metallic, 0.0f);
+    diffuseLight *= diffuseAmount;
+    ambient *= diffuseAmount;
+    diffuseLight *= shadow;
+    specularLight *= shadow;
+    float3 ambientLight = ambient * ao;
+    reflection *= ao;
+    specularLight *= fresnel;
+
+    float3 direct = albedo * diffuseLight + specularLight;
+    float3 indirect = albedo * ambientLight + reflection * f0;
+    float3 result = direct + indirect;
+
+    // debug views, the bits select what is visible
+    if (debug & 1)
+    {
+        if (debug == 3)
+            result = albedo;
+        else
+        {
+            float3 diffusePart = 0.0f;
+            float3 specularPart = 0.0f;
+            if (debug & 4) diffusePart += diffuseLight;
+            if (debug & 16) diffusePart += ambient * ao;
+            if (debug & 8) specularPart += specularLight;
+            if (debug & 32) specularPart += reflection * f0;
+            if (debug & 2) diffusePart *= albedo;
+            result = diffusePart + specularPart;
+        }
+    }
+    return result;
+}
+
+float4 ps_main(VS_OUTPUT IN) : SV_TARGET
+{
+    return float4(shade(IN), 0.0f);
+}
+
+// simple cloth with the lighting of FIFA 14, to look at the simulation
+float4 ps_cloth_debug(PS_INPUT_DEBUG IN) : SV_TARGET
+{
+    float3 n = normalize(IN.normal);
+    float4 envTexture = envDiffuseTexture.Sample(Sampler_LinearClamp, n);
+    float3 env = envTexture.xyz / envTexture.w;
+    env = env * env + envLgt_param_1.y;
+    env = lerp(env, dot(env, float3(0.299f, 0.587f, 0.114f)), envLgt_param_1.x);
+    env *= 1.0f - saturate(-n.y) * saturate((IN.worldPos.y - envLgt_param_1.w) / envLgt_param_1.w);
+    env *= envLgt_param_0.w * mtl_param_2.z;
+
+    float key = saturate(dot(n, normalize(-keyLgt_param_0.xyz)));
+    // light on the ground at the point where the line in the direction coveragemap_param_0 hits it
+    float2 ground = -IN.worldPos.y / coveragemap_param_0.y * coveragemap_param_0.zx + IN.worldPos.zx;
+    float3 coverage = coverageMap.Sample(Sampler_LinearClamp, float3(ground / 14000.0f + 0.5f, 1.0f)).xyz;
+    coverage = min(coverage * coverage * 2.0f, 1.0f);
+    key *= pow(dot(0.33f, coverage), coveragemap_param_1.x);
+    key *= lerp(ambientMinDifSpec.x, 1.0f, mtl_param_2.z);
+
+    float3 color = keyLgt_param_1.xyz * keyLgt_param_1.w * key + env;
+    color *= clothColor.xyz;
+    if (IN.isFrontFace)
+        color *= 0.1f;
+    return float4(color, 0.0f);
+}
+
+technique basic_pbr
+{
+    pass P0
+    {
+        AlphaBlendEnable = false;
+        SrcBlend = SrcAlpha;
+        DestBlend = InvSrcAlpha;
+        ZEnable = true;
+        ZWriteEnable = true;
+        CullMode = CW;
+        VertexShader = compile vs_5_0 vs_main();
+        PixelShader = compile ps_5_0 ps_main();
+    }
+}
+
+technique simplecloth_debug
+{
+    pass P0
+    {
+        AlphaBlendEnable = false;
+        ColorWriteEnable = 7;
+        ZEnable = true;
+        ZWriteEnable = true;
+        CullMode = CW;
+        VertexShader = compile vs_5_0 vs_cloth_debug();
+        PixelShader = compile ps_5_0 ps_cloth_debug();
+    }
+}
+
+technique simplecloth_pbr
+{
+    pass P0
+    {
+        AlphaBlendEnable = false;
+        ColorWriteEnable = 7;
+        ZEnable = true;
+        ZWriteEnable = true;
+        CullMode = CW;
+        VertexShader = compile vs_5_0 vs_cloth();
+        PixelShader = compile ps_5_0 ps_main();
+    }
+}

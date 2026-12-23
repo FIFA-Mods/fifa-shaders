@@ -3,7 +3,7 @@ FIFA 16 PC effect format: an "RSF" container with Direct3D 11 shaders. Used by f
 
 fxc cannot write this format, so the .fxo is built here:
   1. Source reads the declarations and techniques of the .fx (same notation as FIFA 14, see fifa16_pc/CLAUDE.md)
-  2. D3DCompiler_47 compiles every "compile xs_5_0 function(...)" with default flags
+  2. d3dcompiler_46.dll compiles every "compile xs_5_0 function(...)" with default flags
   3. Effect.build() writes the container, nothing is taken from the original file
 
 Effect(data) reads an original .fxo into the same model. Reading and building again gives the same bytes for all 236 files.
@@ -40,13 +40,18 @@ def fnv1(s):
 def align(n, a): return (n + a - 1) // a * a
 
 # ---------------------------------------------------------------- D3DCompiler
-_dll = None
-def d3dc():
-    global _dll
-    if _dll is None:
-        try: _dll = ctypes.WinDLL('D3DCompiler_47.dll')
-        except OSError: raise SystemExit('D3DCompiler_47.dll not found, it is part of Windows 8.1 and newer')
-    return _dll
+# Version 46 compiles: it comes with the game, 47 gives other code for texture reads with an offset of zero.
+# Version 47 only prints assembly, 46 cannot print literals with full precision.
+HELP = {46: 'copy it from your FIFA 16 folder to tools/ (64 bit). Other versions produce different code and cannot be used.',
+        47: 'it is part of Windows 8.1 and newer'}
+_dll = {}
+def d3dc(version=46):
+    if version not in _dll:
+        name = 'd3dcompiler_%d.dll' % version
+        local = os.path.join(fxtool.ROOT, 'tools', name)
+        try: _dll[version] = ctypes.WinDLL(local if os.path.isfile(local) else name)
+        except OSError as x: raise SystemExit('%s not found or not usable: %s\n(%s)' % (name, HELP[version], x))
+    return _dll[version]
 
 def call(function, *args):
     """(result blob, message) of a D3DCompiler function whose last two arguments are the output blobs"""
@@ -84,7 +89,7 @@ def literal(m):
 def body(code):
     """declarations and instructions, literals with full precision"""
     out = ctypes.c_void_p()
-    hr = d3dc().D3DDisassemble(code, ctypes.c_size_t(len(code)), 0x80, None, ctypes.byref(out))
+    hr = d3dc(47).D3DDisassemble(code, ctypes.c_size_t(len(code)), 0x80, None, ctypes.byref(out))
     if hr < 0: raise RuntimeError('D3DDisassemble failed 0x%08X' % (hr & NONE))
     lines = Blob(out).data.rstrip(b'\0').decode('latin1').splitlines()
     lines = [l.rstrip() for l in lines if l.strip() and not l.strip().startswith('//')]
@@ -484,6 +489,7 @@ class Source:
         count, sem, init = 1, None, None
         if self.peek('['):
             n = self.numbers(self.group()); count = n[0]
+            while self.peek('['): count *= self.numbers(self.group())[0]     # the container stores a[6][3] like a[18]
         while self.peek(':'):
             self.next(); x = self.next()
             if x == 'register': self.group()
@@ -880,7 +886,7 @@ def skeleton(e, title):
     lines = declarations(e, True, names)
     first = next(k for k, l in enumerate(lines) if l.startswith('technique '))
     code = ['struct %s\n{\n%s\n};\n' % (n, '\n'.join(fields(k, m))) for (k, m), n in structs.items()] + functions
-    return '// %s.fx\n// build: tools/fxtool.py build (D3DCompiler_47)\n\n' % title + '\n'.join(lines[:first]) + '\n' + '\n'.join(code) + '\n' + '\n'.join(lines[first:]) + '\n'
+    return '// %s.fx\n// build: tools/fxtool.py build (D3DCompiler_46)\n\n' % title + '\n'.join(lines[:first]) + '\n' + '\n'.join(code) + '\n' + '\n'.join(lines[first:]) + '\n'
 
 # ---------------------------------------------------------------- interface for fxtool.py
 def load(path): return Effect(open(path, 'rb').read())

@@ -1,5 +1,5 @@
 // flatshadow_unskinned_noninstanced_static.fx
-// build: tools/fxtool.py build (D3DCompiler_47) - output is byte-identical to the FIFA 16 .fxo
+// build: tools/fxtool.py build (D3DCompiler_46) - output is byte-identical to the FIFA 16 .fxo
 
 string MatrixOrder = "gl";
 

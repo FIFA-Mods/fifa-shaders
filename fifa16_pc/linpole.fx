@@ -1,0 +1,96 @@
+// linpole.fx
+// build: tools/fxtool.py build (D3DCompiler_46) - output is byte-identical to the FIFA 16 .fxo
+
+string MatrixOrder = "gl";
+
+SamplerState Sampler_LinearWrap = sampler_state
+{
+    MinFilter = Linear;
+    MagFilter = Linear;
+    MipFilter = Linear;
+    AddressU = Wrap;
+    AddressV = Wrap;
+};
+
+SamplerState Sampler_AnisoWrap = sampler_state
+{
+    MinFilter = Anisotropic;
+    MagFilter = Linear;
+    MipFilter = Linear;
+    AddressU = Wrap;
+    AddressV = Wrap;
+    MaxAnisotropy = 2;
+};
+
+SamplerState Sampler_LinearBorder = sampler_state
+{
+    MinFilter = Linear;
+    MagFilter = Linear;
+    MipFilter = Linear;
+    AddressU = Border;
+    AddressV = Border;
+};
+
+SamplerState Sampler_LinearClamp = sampler_state
+{
+    MinFilter = Linear;
+    MagFilter = Linear;
+    MipFilter = Linear;
+    AddressU = Clamp;
+    AddressV = Clamp;
+};
+
+SamplerState Sampler_PointWrap = sampler_state
+{
+    MinFilter = Point;
+    MagFilter = Point;
+    MipFilter = Point;
+    AddressU = Wrap;
+    AddressV = Wrap;
+};
+
+SamplerState Sampler_PointClamp = sampler_state
+{
+    MinFilter = Point;
+    MagFilter = Point;
+    MipFilter = None;
+    AddressU = Clamp;
+    AddressV = Clamp;
+};
+
+float4 PixelOutputConstants = { 1.0f, 1.0f, 1.0f, 1.0f };
+float4x4 WorldViewProjection : WorldViewProjection;
+
+struct VS_INPUT
+{
+    float3 position : POSITION0;
+};
+
+struct PS_INPUT
+{
+    float4 position : SV_POSITION;
+};
+
+float4 vs_main(VS_INPUT IN) : SV_POSITION
+{
+    return mul(float4(IN.position, 1.0f), WorldViewProjection);
+}
+
+float4 ps_main(PS_INPUT IN) : SV_TARGET
+{
+    return float4(0.1f, 0.1f, 0.1f, 1.0f);
+}
+
+technique textured
+{
+    pass P0
+    {
+        AlphaBlendEnable = false;
+        ColorWriteEnable = 7;
+        ZEnable = true;
+        ZWriteEnable = true;
+        CullMode = CW;
+        VertexShader = compile vs_5_0 vs_main();
+        PixelShader = compile ps_5_0 ps_main();
+    }
+}

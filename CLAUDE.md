@@ -6,7 +6,7 @@ This file is for people and for Claude Code (which loads it automatically). It c
 | Game | Format | Compiler | Status | Guide |
 |---|---|---|---|---|
 | FIFA 14 PC | DirectX 9 effect (`fx_2_0`) | `D3DCompiler_43.dll` | finished, 177 effects | `fifa14_pc/CLAUDE.md` |
-| FIFA 16 PC | EA's own container (RSF) with DirectX 11 shaders | `D3DCompiler_47.dll` | in progress, 236 effects | `fifa16_pc/CLAUDE.md` |
+| FIFA 16 PC | EA's own container (RSF) with DirectX 11 shaders | `d3dcompiler_46.dll` | finished, 236 effects | `fifa16_pc/CLAUDE.md` |
 
 **Read the guide of your game before you start.** It has the notation, the meaning of the differences, the known patterns, the code to
 reuse and the list of who works on what.

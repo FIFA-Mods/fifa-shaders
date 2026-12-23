@@ -1,5 +1,5 @@
 // CopyTexture.fx
-// build: tools/fxtool.py build (D3DCompiler_47) - output is byte-identical to the FIFA 16 .fxo
+// build: tools/fxtool.py build (D3DCompiler_46) - output is byte-identical to the FIFA 16 .fxo
 
 Texture2D srcTex;
 RWTexture2D<float4> dstTex;

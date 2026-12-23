@@ -14,7 +14,8 @@ The game can be left out if only one game has the effect.
 try_variants() at the end of this file tests many source variants at once, see CLAUDE.md.
 
 This file contains the commands and the FIFA 14 format (fx_2_0). The FIFA 16 format is in rsf.py.
-Needs Python 3.8+ on Windows. FIFA 14: D3DCompiler_43.dll (DirectX End-User Runtimes, June 2010). FIFA 16: D3DCompiler_47.dll (part of Windows).
+Needs Python 3.8+ on Windows. FIFA 14: D3DCompiler_43.dll (DirectX End-User Runtimes, June 2010). FIFA 16: d3dcompiler_46.dll
+(from the FIFA 16 folder, copy it to tools/).
 """
 import ctypes, difflib, glob, os, re, struct, sys
 from concurrent.futures import ThreadPoolExecutor
