@@ -1,0 +1,7807 @@
+{
+ "binary": {
+  "path": "eaglrm.o",
+  "sha1": "cff92199409245323a235dc704f143a4a4a7deb3"
+ },
+ "shaders": [
+  {
+   "name": "BloomExtractHot",
+   "selectable": 1,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT4",
+     "usage": "position"
+    },
+    {
+     "stream": 1,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 2,
+     "register": 2,
+     "type": "FLOAT3",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "BloomExtractHot/default.vs.bin",
+      "size": 84,
+      "sha1": "2f935b5c1b4be431d655497c22e63b98b699aef7",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "BloomExtractHot/default.ps.bin",
+      "size": 104,
+      "sha1": "5d99893bf2860256fe3aa17413627ab82b8b72a6",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 4,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": {
+      "file": "BloomExtractHot/default_2.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "BloomTint",
+   "selectable": 1,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT4",
+     "usage": "position"
+    },
+    {
+     "stream": 1,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 2,
+     "register": 2,
+     "type": "FLOAT3",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "BloomTint/default.vs.bin",
+      "size": 84,
+      "sha1": "2f935b5c1b4be431d655497c22e63b98b699aef7",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "BloomTint/default.ps.bin",
+      "size": 116,
+      "sha1": "c69b8f7d1c070b37bb8766e47ea81a9ea8260e1f",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": {
+      "file": "BloomTint/default_2.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "ClipTextureAlphablend",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureAlphablend/default.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureAlphablend/default.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureAlphablend/fog.vs.bin",
+      "size": 228,
+      "sha1": "c8dec576c949c739cedb2a29988cb1fb1d8d7eaa",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 12,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureAlphablend/fog.ps.bin",
+      "size": 116,
+      "sha1": "c9378ee67bc113f1de30cbf4817832136e876aa0",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureAlphablend/simple.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureAlphablend/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "ClipTextureModulateNodepthwrite",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureModulateNodepthwrite/default.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureModulateNodepthwrite/default.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureModulateNodepthwrite/fog.vs.bin",
+      "size": 228,
+      "sha1": "c8dec576c949c739cedb2a29988cb1fb1d8d7eaa",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 12,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureModulateNodepthwrite/fog.ps.bin",
+      "size": 116,
+      "sha1": "c9378ee67bc113f1de30cbf4817832136e876aa0",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureModulateNodepthwrite/simple.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureModulateNodepthwrite/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "ClipTextureNoalphablend",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureNoalphablend/default.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureNoalphablend/default.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureNoalphablend/fog.vs.bin",
+      "size": 228,
+      "sha1": "c8dec576c949c739cedb2a29988cb1fb1d8d7eaa",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 12,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureNoalphablend/fog.ps.bin",
+      "size": 116,
+      "sha1": "c9378ee67bc113f1de30cbf4817832136e876aa0",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureNoalphablend/simple.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureNoalphablend/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "ClipTextureNodepthwrite",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureNodepthwrite/default.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureNodepthwrite/default.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureNodepthwrite/fog.vs.bin",
+      "size": 228,
+      "sha1": "c8dec576c949c739cedb2a29988cb1fb1d8d7eaa",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 12,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureNodepthwrite/fog.ps.bin",
+      "size": 116,
+      "sha1": "c9378ee67bc113f1de30cbf4817832136e876aa0",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureNodepthwrite/simple.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureNodepthwrite/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "ClipTextureNodepthwriteFade",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureNodepthwriteFade/default.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureNodepthwriteFade/default.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureNodepthwriteFade/fog.vs.bin",
+      "size": 228,
+      "sha1": "c8dec576c949c739cedb2a29988cb1fb1d8d7eaa",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 12,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureNodepthwriteFade/fog.ps.bin",
+      "size": 116,
+      "sha1": "c9378ee67bc113f1de30cbf4817832136e876aa0",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureNodepthwriteFade/simple.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureNodepthwriteFade/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "ClipTextureNodepthwriteWithAlpha",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureNodepthwriteWithAlpha/default.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureNodepthwriteWithAlpha/default.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureNodepthwriteWithAlpha/fog.vs.bin",
+      "size": 228,
+      "sha1": "c8dec576c949c739cedb2a29988cb1fb1d8d7eaa",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 12,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureNodepthwriteWithAlpha/fog.ps.bin",
+      "size": 116,
+      "sha1": "c9378ee67bc113f1de30cbf4817832136e876aa0",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "ClipTextureNodepthwriteWithAlpha/simple.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "ClipTextureNodepthwriteWithAlpha/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "DAGouraud",
+   "selectable": 1,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT4",
+     "usage": "position"
+    },
+    {
+     "stream": 1,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "DAGouraud/default.vs.bin",
+      "size": 76,
+      "sha1": "f7f06afe6a2b5e4d3b01d4252f5a9ab0cf54d41c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 2,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "DAGouraud/default.ps.bin",
+      "size": 60,
+      "sha1": "0b2e77b0f1e7c8702ce6848ef68e77e25b85598b",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 1,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [],
+     "stages": [
+      "stage 0: color SELECTARG2(DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": {
+      "file": "DAGouraud/default_2.vs.bin",
+      "size": 76,
+      "sha1": "f7f06afe6a2b5e4d3b01d4252f5a9ab0cf54d41c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 2,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "DATexture",
+   "selectable": 1,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT4",
+     "usage": "position"
+    },
+    {
+     "stream": 1,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 2,
+     "register": 2,
+     "type": "FLOAT4",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "DATexture/default.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "DATexture/default.ps.bin",
+      "size": 72,
+      "sha1": "44265a47d2f80f623d835b8f83f799f4975afe7d",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 2,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": {
+      "file": "DATexture/default_2.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "Gouraud",
+   "selectable": 1,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "Gouraud/default.vs.bin",
+      "size": 76,
+      "sha1": "f7f06afe6a2b5e4d3b01d4252f5a9ab0cf54d41c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 2,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "Gouraud/default.ps.bin",
+      "size": 60,
+      "sha1": "0b2e77b0f1e7c8702ce6848ef68e77e25b85598b",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 1,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 66,
+     "states": [],
+     "stages": [
+      "stage 0: color SELECTARG2(DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "Gouraud_Skin",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "FLOAT1",
+     "usage": "blendindices"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT3",
+     "usage": "normal"
+    },
+    {
+     "stream": 0,
+     "register": 3,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "Gouraud_Skin/default.vs.bin",
+      "size": 136,
+      "sha1": "45f157a592102f0c1b2ea803e29efe39fe7a9bb1",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 6,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "Gouraud_Skin/default.ps.bin",
+      "size": 72,
+      "sha1": "8b0fa3ec23c9f907d69057ebf3e9271143bdc84f",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 2,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 86,
+     "states": [],
+     "stages": [
+      "stage 0: color ADD(DIFFUSE, DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 86,
+     "states": [],
+     "stages": [
+      "stage 0: color SELECTARG2(DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "Gouraud_Skin/fog.vs.bin",
+      "size": 136,
+      "sha1": "45f157a592102f0c1b2ea803e29efe39fe7a9bb1",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 6,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "Gouraud_Skin/fog.ps.bin",
+      "size": 72,
+      "sha1": "8b0fa3ec23c9f907d69057ebf3e9271143bdc84f",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 2,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 86,
+     "states": [],
+     "stages": [
+      "stage 0: color ADD(DIFFUSE, DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 86,
+     "states": [],
+     "stages": [
+      "stage 0: color SELECTARG2(DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "Gouraud_Skin/simple.vs.bin",
+      "size": 136,
+      "sha1": "45f157a592102f0c1b2ea803e29efe39fe7a9bb1",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 6,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "Gouraud_Skin/simple.ps.bin",
+      "size": 72,
+      "sha1": "8b0fa3ec23c9f907d69057ebf3e9271143bdc84f",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 2,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 86,
+     "states": [],
+     "stages": [
+      "stage 0: color ADD(DIFFUSE, DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 86,
+     "states": [],
+     "stages": [
+      "stage 0: color SELECTARG2(DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "GouraudApt",
+   "selectable": 1,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "GouraudApt/default.vs.bin",
+      "size": 108,
+      "sha1": "2c17c8cbc13856351cad11fd59203d7080d42b07",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 4,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "GouraudApt/default.ps.bin",
+      "size": 60,
+      "sha1": "0b2e77b0f1e7c8702ce6848ef68e77e25b85598b",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 1,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [],
+     "stages": [
+      "stage 0: color SELECTARG2(DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": {
+      "file": "GouraudApt/default_2.vs.bin",
+      "size": 108,
+      "sha1": "2c17c8cbc13856351cad11fd59203d7080d42b07",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 4,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "LitGouraud",
+   "selectable": 1,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "FLOAT3",
+     "usage": "normal"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitGouraud/default.vs.bin",
+      "size": 364,
+      "sha1": "20009de6c845894f4c94ade37c71e2698cc3cf86",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 19,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitGouraud/default.ps.bin",
+      "size": 60,
+      "sha1": "0b2e77b0f1e7c8702ce6848ef68e77e25b85598b",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 1,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 82,
+     "states": [],
+     "stages": [
+      "stage 0: color SELECTARG2(DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "LitTexture2Alpha2x_Skin",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "FLOAT1",
+     "usage": "blendindices"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT3",
+     "usage": "normal"
+    },
+    {
+     "stream": 0,
+     "register": 3,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 4,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    },
+    {
+     "stream": 0,
+     "register": 5,
+     "type": "FLOAT2",
+     "usage": "texcoord1"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2Alpha2x_Skin/default.vs.bin",
+      "size": 532,
+      "sha1": "ea05f55d930b9ecefd0f79d650b9ffb668db37ae",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 30,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2Alpha2x_Skin/default.ps.bin",
+      "size": 128,
+      "sha1": "01cb28cc42a25781274cf1a1b6b1b3619b57e62b",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 6,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)",
+      "stage 1: color BLENDTEXTUREALPHA(TEXTURE, CURRENT), alpha DISABLE",
+      "stage 2: color MODULATE2X(DIFFUSE, CURRENT), alpha DISABLE"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3_pass1",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 2,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)",
+      "stage 1: color BLENDTEXTUREALPHA(TEXTURE, CURRENT), alpha DISABLE"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3_pass2",
+     "index": 0,
+     "implementation": 3,
+     "pass": 2,
+     "passes": 2,
+     "fvf": 598,
+     "states": [
+      "state: SrcBlend = DESTCOLOR",
+      "state: DstBlend = SRCCOLOR"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_4_pass1",
+     "index": 0,
+     "implementation": 4,
+     "pass": 1,
+     "passes": 3,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_4_pass2",
+     "index": 0,
+     "implementation": 4,
+     "pass": 2,
+     "passes": 3,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 1",
+      "state: SrcBlend = SRCALPHA",
+      "state: DstBlend = INVSRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2Alpha2x_Skin/default_4_pass2.vs.bin",
+      "size": 124,
+      "sha1": "4e14fd6c4b3bef0c0f27b9477a898698ecde67e5",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "default_4_pass3",
+     "index": 0,
+     "implementation": 4,
+     "pass": 3,
+     "passes": 3,
+     "fvf": 598,
+     "states": [
+      "state: SrcBlend = DESTCOLOR",
+      "state: DstBlend = SRCCOLOR"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_5",
+     "index": 0,
+     "implementation": 5,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_6",
+     "index": 0,
+     "implementation": 6,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_7",
+     "index": 0,
+     "implementation": 7,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2Alpha2x_Skin/fog.vs.bin",
+      "size": 656,
+      "sha1": "7667525f6ec2523037902854fbf254759cfae984",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 37,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2Alpha2x_Skin/fog.ps.bin",
+      "size": 156,
+      "sha1": "1b49be19e4de4d7074640b8a75e2b42c3ee86f80",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 8,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)",
+      "stage 1: color BLENDTEXTUREALPHA(TEXTURE, CURRENT), alpha DISABLE",
+      "stage 2: color MODULATE2X(DIFFUSE, CURRENT), alpha DISABLE"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3_pass1",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 2,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)",
+      "stage 1: color BLENDTEXTUREALPHA(TEXTURE, CURRENT), alpha DISABLE"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3_pass2",
+     "index": 1,
+     "implementation": 3,
+     "pass": 2,
+     "passes": 2,
+     "fvf": 598,
+     "states": [
+      "state: SrcBlend = DESTCOLOR",
+      "state: DstBlend = SRCCOLOR"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_4_pass1",
+     "index": 1,
+     "implementation": 4,
+     "pass": 1,
+     "passes": 3,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_4_pass2",
+     "index": 1,
+     "implementation": 4,
+     "pass": 2,
+     "passes": 3,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 1",
+      "state: SrcBlend = SRCALPHA",
+      "state: DstBlend = INVSRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2Alpha2x_Skin/fog_4_pass2.vs.bin",
+      "size": 124,
+      "sha1": "28900484535093a6188ee45c564a43dc52c70793",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "fog_4_pass3",
+     "index": 1,
+     "implementation": 4,
+     "pass": 3,
+     "passes": 3,
+     "fvf": 598,
+     "states": [
+      "state: SrcBlend = DESTCOLOR",
+      "state: DstBlend = SRCCOLOR"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_5",
+     "index": 1,
+     "implementation": 5,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_6",
+     "index": 1,
+     "implementation": 6,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_7",
+     "index": 1,
+     "implementation": 7,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2Alpha2x_Skin/simple.vs.bin",
+      "size": 112,
+      "sha1": "e0df1ecab877871f7ad334fbaa7de9d4fb6a9a1d",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2Alpha2x_Skin/simple.ps.bin",
+      "size": 128,
+      "sha1": "01cb28cc42a25781274cf1a1b6b1b3619b57e62b",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 6,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)",
+      "stage 1: color BLENDTEXTUREALPHA(TEXTURE, CURRENT), alpha DISABLE"
+     ],
+     "vs": {
+      "file": "LitTexture2Alpha2x_Skin/simple_2.vs.bin",
+      "size": 112,
+      "sha1": "e0df1ecab877871f7ad334fbaa7de9d4fb6a9a1d",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "simple_3_pass1",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 2,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "state: SrcBlend = ONE",
+      "state: DstBlend = ZERO"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": {
+      "file": "LitTexture2Alpha2x_Skin/simple_3_pass1.vs.bin",
+      "size": 88,
+      "sha1": "97f92ae4b253958a6e50c43580a44e8df317d4ab",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "simple_3_pass2",
+     "index": 2,
+     "implementation": 3,
+     "pass": 2,
+     "passes": 2,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 1",
+      "state: SrcBlend = SRCALPHA",
+      "state: DstBlend = INVSRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2Alpha2x_Skin/simple_3_pass2.vs.bin",
+      "size": 88,
+      "sha1": "2a52a20c21d39909da4c45ae13a582c365637eb5",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "simple_4",
+     "index": 2,
+     "implementation": 4,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "LitTexture2IrradSkinSubSurfSpec",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "FLOAT1",
+     "usage": "blendindices"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT3",
+     "usage": "normal"
+    },
+    {
+     "stream": 0,
+     "register": 3,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 4,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2IrradSkinSubSurfSpec/default.vs.bin",
+      "size": 748,
+      "sha1": "e98417126cdada9df0c29c3f086beec4eaf619ad",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 43,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2IrradSkinSubSurfSpec/default.ps.bin",
+      "size": 136,
+      "sha1": "3152e9356f940ec752c5bd7e87cd7a23fdfbadb3",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 6,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2IrradSkinSubSurfSpec/fog.vs.bin",
+      "size": 880,
+      "sha1": "b4f16240bb370117ca2625c3ff109eaedba5e680",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 51,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2IrradSkinSubSurfSpec/fog.ps.bin",
+      "size": 164,
+      "sha1": "4cf72eb6832ec73723e4f98eb604e4df7f96290c",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 8,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2IrradSkinSubSurfSpec/simple.vs.bin",
+      "size": 148,
+      "sha1": "002f2875f0659115e47ea0008e9feb05a5645be5",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 7,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2IrradSkinSubSurfSpec/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "LitTexture2IrradSkinSubSurfSpecGameface",
+   "selectable": 4,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "FLOAT1",
+     "usage": "blendindices"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT3",
+     "usage": "normal"
+    },
+    {
+     "stream": 0,
+     "register": 3,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 4,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2IrradSkinSubSurfSpecGameface/default.vs.bin",
+      "size": 748,
+      "sha1": "e98417126cdada9df0c29c3f086beec4eaf619ad",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 43,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2IrradSkinSubSurfSpecGameface/default.ps.bin",
+      "size": 136,
+      "sha1": "3152e9356f940ec752c5bd7e87cd7a23fdfbadb3",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 6,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2IrradSkinSubSurfSpecGameface/fog.vs.bin",
+      "size": 880,
+      "sha1": "b4f16240bb370117ca2625c3ff109eaedba5e680",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 51,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2IrradSkinSubSurfSpecGameface/fog.ps.bin",
+      "size": 164,
+      "sha1": "4cf72eb6832ec73723e4f98eb604e4df7f96290c",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 8,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2IrradSkinSubSurfSpecGameface/simple.vs.bin",
+      "size": 148,
+      "sha1": "002f2875f0659115e47ea0008e9feb05a5645be5",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 7,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2IrradSkinSubSurfSpecGameface/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "highlight",
+     "index": 3,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1",
+      "sampler: stage 2 = texture 2"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2IrradSkinSubSurfSpecGameface/highlight.vs.bin",
+      "size": 760,
+      "sha1": "e8ec014721249ecf3dc4c919664bf7571d20d4b5",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 44,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2IrradSkinSubSurfSpecGameface/highlight.ps.bin",
+      "size": 180,
+      "sha1": "8b96ac992fa5a95626592f24ced3ea915c1bd5b8",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 9,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "highlight_2_pass1",
+     "index": 3,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 2,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "highlight_2_pass2",
+     "index": 3,
+     "implementation": 2,
+     "pass": 2,
+     "passes": 2,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 2",
+      "state: SrcBlend = SRCALPHA",
+      "state: DstBlend = INVSRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha MODULATE(TFACTOR, TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "highlight_3",
+     "index": 3,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "highlight_4",
+     "index": 3,
+     "implementation": 4,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "LitTexture2IrradSpecMap_Skin",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "FLOAT1",
+     "usage": "blendindices"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT3",
+     "usage": "normal"
+    },
+    {
+     "stream": 0,
+     "register": 3,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 4,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    },
+    {
+     "stream": 0,
+     "register": 5,
+     "type": "FLOAT2",
+     "usage": "texcoord1"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1",
+      "sampler: stage 2 = texture 2"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2IrradSpecMap_Skin/default.vs.bin",
+      "size": 700,
+      "sha1": "b720a216c4c25134575dd8892224b0281638618d",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 41,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2IrradSpecMap_Skin/default.ps.bin",
+      "size": 176,
+      "sha1": "c1f856de76a9026115abe82d7a1cb605c54e1251",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 9,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)",
+      "stage 1: color BLENDTEXTUREALPHA(TEXTURE, CURRENT), alpha DISABLE",
+      "stage 2: color MODULATE2X(DIFFUSE, CURRENT), alpha DISABLE"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3_pass1",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 2,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)",
+      "stage 1: color BLENDTEXTUREALPHA(TEXTURE, CURRENT), alpha DISABLE"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3_pass2",
+     "index": 0,
+     "implementation": 3,
+     "pass": 2,
+     "passes": 2,
+     "fvf": 598,
+     "states": [
+      "state: SrcBlend = DESTCOLOR",
+      "state: DstBlend = SRCCOLOR"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_4",
+     "index": 0,
+     "implementation": 4,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_5",
+     "index": 0,
+     "implementation": 5,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_6",
+     "index": 0,
+     "implementation": 6,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1",
+      "sampler: stage 2 = texture 2"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2IrradSpecMap_Skin/fog.vs.bin",
+      "size": 832,
+      "sha1": "0b53addb98de1e4116b5f52aef008c0fecc240e5",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 49,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2IrradSpecMap_Skin/fog.ps.bin",
+      "size": 192,
+      "sha1": "9170e29ca9ac66ac1bf6e19c2209b3fb0aa5737c",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 10,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)",
+      "stage 1: color BLENDTEXTUREALPHA(TEXTURE, CURRENT), alpha DISABLE",
+      "stage 2: color MODULATE2X(DIFFUSE, CURRENT), alpha DISABLE"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3_pass1",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 2,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)",
+      "stage 1: color BLENDTEXTUREALPHA(TEXTURE, CURRENT), alpha DISABLE"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3_pass2",
+     "index": 1,
+     "implementation": 3,
+     "pass": 2,
+     "passes": 2,
+     "fvf": 598,
+     "states": [
+      "state: SrcBlend = DESTCOLOR",
+      "state: DstBlend = SRCCOLOR"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_4_pass1",
+     "index": 1,
+     "implementation": 4,
+     "pass": 1,
+     "passes": 3,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_4_pass2",
+     "index": 1,
+     "implementation": 4,
+     "pass": 2,
+     "passes": 3,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 1",
+      "state: SrcBlend = SRCALPHA",
+      "state: DstBlend = INVSRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2IrradSpecMap_Skin/fog_4_pass2.vs.bin",
+      "size": 124,
+      "sha1": "28900484535093a6188ee45c564a43dc52c70793",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "fog_4_pass3",
+     "index": 1,
+     "implementation": 4,
+     "pass": 3,
+     "passes": 3,
+     "fvf": 598,
+     "states": [
+      "state: SrcBlend = DESTCOLOR",
+      "state: DstBlend = SRCCOLOR"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_5",
+     "index": 1,
+     "implementation": 5,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_6",
+     "index": 1,
+     "implementation": 6,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_7",
+     "index": 1,
+     "implementation": 7,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2IrradSpecMap_Skin/simple.vs.bin",
+      "size": 112,
+      "sha1": "e0df1ecab877871f7ad334fbaa7de9d4fb6a9a1d",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2IrradSpecMap_Skin/simple.ps.bin",
+      "size": 128,
+      "sha1": "01cb28cc42a25781274cf1a1b6b1b3619b57e62b",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 6,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)",
+      "stage 1: color BLENDTEXTUREALPHA(TEXTURE, CURRENT), alpha DISABLE"
+     ],
+     "vs": {
+      "file": "LitTexture2IrradSpecMap_Skin/simple_2.vs.bin",
+      "size": 112,
+      "sha1": "e0df1ecab877871f7ad334fbaa7de9d4fb6a9a1d",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "simple_3_pass1",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 2,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "state: SrcBlend = ONE",
+      "state: DstBlend = ZERO"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": {
+      "file": "LitTexture2IrradSpecMap_Skin/simple_3_pass1.vs.bin",
+      "size": 88,
+      "sha1": "97f92ae4b253958a6e50c43580a44e8df317d4ab",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "simple_3_pass2",
+     "index": 2,
+     "implementation": 3,
+     "pass": 2,
+     "passes": 2,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 1",
+      "state: SrcBlend = SRCALPHA",
+      "state: DstBlend = INVSRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2IrradSpecMap_Skin/simple_3_pass2.vs.bin",
+      "size": 88,
+      "sha1": "2a52a20c21d39909da4c45ae13a582c365637eb5",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "simple_4",
+     "index": 2,
+     "implementation": 4,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 598,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "LitTexture2x",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "FLOAT3",
+     "usage": "normal"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 3,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2x/default.vs.bin",
+      "size": 520,
+      "sha1": "32d4722ea7e2dd936df8a169508fb0d7d85fa8a9",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 29,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2x/default.ps.bin",
+      "size": 104,
+      "sha1": "709347d51b21112e60b66785a44e593677301b10",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 4,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 338,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 338,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2x/fog.vs.bin",
+      "size": 644,
+      "sha1": "18d71b3e10580fde8c283e28df6dd21c53d8eff3",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 36,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2x/fog.ps.bin",
+      "size": 132,
+      "sha1": "badf416b6dde14bdd8ea1f2e773adfda62d39811",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 6,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 338,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 338,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2x/simple.vs.bin",
+      "size": 148,
+      "sha1": "5a3b5fc0f53e6b32e1d24ecefc663b8c5a2f9550",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 7,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2x/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 338,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 338,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "LitTexture2x_Skin",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "FLOAT1",
+     "usage": "blendindices"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT3",
+     "usage": "normal"
+    },
+    {
+     "stream": 0,
+     "register": 3,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 4,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2x_Skin/default.vs.bin",
+      "size": 604,
+      "sha1": "da081408aabd02c0c3e1a6178e2e7369e90b0cf7",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 34,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2x_Skin/default.ps.bin",
+      "size": 108,
+      "sha1": "3af17fd659bf3d9efa4b97b0d878d1106a67fb33",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 4,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2x_Skin/fog.vs.bin",
+      "size": 736,
+      "sha1": "d289f7119cb39e817c6377594a3c6ea263b2ed2b",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 42,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2x_Skin/fog.ps.bin",
+      "size": 136,
+      "sha1": "0d21205043cab257bb151a6f2d2f03ee2e60ef17",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 6,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTexture2x_Skin/simple.vs.bin",
+      "size": 148,
+      "sha1": "002f2875f0659115e47ea0008e9feb05a5645be5",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 7,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTexture2x_Skin/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "LitTextureIrradEnvmap",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "FLOAT3",
+     "usage": "normal"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 3,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE2X(TEXTURE, DIFFUSE)",
+      "stage 1: color MULTIPLYADD(CURRENT, TEXTURE, SPECULAR), alpha DISABLE"
+     ],
+     "vs": {
+      "file": "LitTextureIrradEnvmap/default.vs.bin",
+      "size": 584,
+      "sha1": "d34ccb9ac7452b58fcf28363578d7fad8705ae64",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 32,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "default_2_pass1",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 2,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": {
+      "file": "LitTextureIrradEnvmap/default_2_pass1.vs.bin",
+      "size": 376,
+      "sha1": "9647b28ef4b81d5c7bbe8bc053cae4a130e06fd5",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 20,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "default_2_pass2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 2,
+     "passes": 2,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 1",
+      "state: TransparencyMethod = 1",
+      "state: SrcBlend = ONE",
+      "state: DstBlend = ONE"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTextureIrradEnvmap/default_2_pass2.vs.bin",
+      "size": 212,
+      "sha1": "0f28caa64ffec4898a37742456640f87a24555ba",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 10,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTextureIrradEnvmap/default_3.vs.bin",
+      "size": 484,
+      "sha1": "8cb9c4a99c414e8310845b0038977a6cda1f6638",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 26,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 1 = texture 1",
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE2X(TEXTURE, DIFFUSE)",
+      "stage 1: color MULTIPLYADD(CURRENT, TEXTURE, SPECULAR), alpha DISABLE"
+     ],
+     "vs": {
+      "file": "LitTextureIrradEnvmap/fog.vs.bin",
+      "size": 640,
+      "sha1": "886c5a11468cdc127c23dcf348c2d81130149655",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 36,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "fog_2_pass1",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 2,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": {
+      "file": "LitTextureIrradEnvmap/fog_2_pass1.vs.bin",
+      "size": 400,
+      "sha1": "0e1bcf603227062a29a96a61a0293dbb33ded501",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 22,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "fog_2_pass2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 2,
+     "passes": 2,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 1",
+      "state: TransparencyMethod = 1",
+      "state: SrcBlend = ONE",
+      "state: DstBlend = ONE"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTextureIrradEnvmap/fog_2_pass2.vs.bin",
+      "size": 236,
+      "sha1": "378ee6492679874edca1f3379b0134f0374b2939",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 12,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTextureIrradEnvmap/fog_3.vs.bin",
+      "size": 540,
+      "sha1": "ac2f076d5b97083ac6c9ea68829f833ca94f8b14",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 30,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTextureIrradEnvmap/simple.vs.bin",
+      "size": 148,
+      "sha1": "4a4c25f2c049f1e49bf4ffe6066c7b3725ae8cb0",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 7,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTextureIrradEnvmap/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 338,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 338,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "LitTextureIrradEnvmap_Skin",
+   "selectable": 1,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "FLOAT1",
+     "usage": "blendindices"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT3",
+     "usage": "normal"
+    },
+    {
+     "stream": 0,
+     "register": 3,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 4,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTextureIrradEnvmap_Skin/default.vs.bin",
+      "size": 584,
+      "sha1": "d5315a5e7eaab0f707a3c254aca17c052d52c742",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 32,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTextureIrradEnvmap_Skin/default.ps.bin",
+      "size": 100,
+      "sha1": "484477ca19481140b9ae833efba5133828df8178",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 4,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2_pass1",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 3,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTextureIrradEnvmap_Skin/default_2_pass1.vs.bin",
+      "size": 484,
+      "sha1": "bfad6991f9143404c7a1d5075f72050a2b31ad0f",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 26,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "default_2_pass2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 2,
+     "passes": 3,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 1",
+      "state: TransparencyMethod = 1",
+      "state: SrcBlend = ONE",
+      "state: DstBlend = ONE"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTextureIrradEnvmap_Skin/default_2_pass2.vs.bin",
+      "size": 212,
+      "sha1": "b4a9a43175ad00eafc59782d5b990b36a1efaf00",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 10,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "default_2_pass3",
+     "index": 0,
+     "implementation": 2,
+     "pass": 3,
+     "passes": 3,
+     "fvf": null,
+     "states": [
+      "state: TransparencyMethod = 1",
+      "state: SrcBlend = DESTCOLOR",
+      "state: DstBlend = ZERO"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(DIFFUSE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTextureIrradEnvmap_Skin/default_2_pass3.vs.bin",
+      "size": 484,
+      "sha1": "bfad6991f9143404c7a1d5075f72050a2b31ad0f",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 26,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTextureIrradEnvmap_Skin/default_3.vs.bin",
+      "size": 484,
+      "sha1": "bfad6991f9143404c7a1d5075f72050a2b31ad0f",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 26,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "LitTextureIrradSpecMap_Skin",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "FLOAT1",
+     "usage": "blendindices"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT3",
+     "usage": "normal"
+    },
+    {
+     "stream": 0,
+     "register": 3,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 4,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTextureIrradSpecMap_Skin/default.vs.bin",
+      "size": 688,
+      "sha1": "5823b04315e51e7e08db0817cb3432e4572604ff",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 40,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTextureIrradSpecMap_Skin/default.ps.bin",
+      "size": 136,
+      "sha1": "3152e9356f940ec752c5bd7e87cd7a23fdfbadb3",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 6,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTextureIrradSpecMap_Skin/fog.vs.bin",
+      "size": 820,
+      "sha1": "30a8c9336652d77e96825cbcb6abda766c64a400",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 48,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTextureIrradSpecMap_Skin/fog.ps.bin",
+      "size": 164,
+      "sha1": "4cf72eb6832ec73723e4f98eb604e4df7f96290c",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 8,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "LitTextureIrradSpecMap_Skin/simple.vs.bin",
+      "size": 148,
+      "sha1": "002f2875f0659115e47ea0008e9feb05a5645be5",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 7,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "LitTextureIrradSpecMap_Skin/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 342,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "NewMethod1",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "NewMethod1/default.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "NewMethod1/default.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "NewMethod1/fog.vs.bin",
+      "size": 228,
+      "sha1": "c8dec576c949c739cedb2a29988cb1fb1d8d7eaa",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 12,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "NewMethod1/fog.ps.bin",
+      "size": 116,
+      "sha1": "c9378ee67bc113f1de30cbf4817832136e876aa0",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "NewMethod1/simple.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "NewMethod1/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "NewMethod2",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "NewMethod2/default.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "NewMethod2/default.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "NewMethod2/fog.vs.bin",
+      "size": 228,
+      "sha1": "c8dec576c949c739cedb2a29988cb1fb1d8d7eaa",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 12,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "NewMethod2/fog.ps.bin",
+      "size": 116,
+      "sha1": "c9378ee67bc113f1de30cbf4817832136e876aa0",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "NewMethod2/simple.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "NewMethod2/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "PitchLitMow",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1",
+      "sampler: stage 2 = texture 2"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "PitchLitMow/default.vs.bin",
+      "size": 304,
+      "sha1": "8b25f411e64921f02b37725a90ce8bc8b8e34def",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 17,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "PitchLitMow/default.ps.bin",
+      "size": 160,
+      "sha1": "f8219f95c32a99bc32e5f49ffad4534f8f84a270",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 8,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1",
+      "sampler: stage 2 = texture 2"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "PitchLitMow/fog.vs.bin",
+      "size": 444,
+      "sha1": "8f0fa789ecd56a648bfb219ce1803ca90d0c9819",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 26,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "PitchLitMow/fog.ps.bin",
+      "size": 172,
+      "sha1": "3203f375eeaaead52899bd2570b62dc1e86a9477",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 9,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "sampler: stage 1 = texture 1",
+      "sampler: stage 2 = texture 2"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "PitchLitMow/simple.vs.bin",
+      "size": 304,
+      "sha1": "8b25f411e64921f02b37725a90ce8bc8b8e34def",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 17,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "PitchLitMow/simple.ps.bin",
+      "size": 160,
+      "sha1": "f8219f95c32a99bc32e5f49ffad4534f8f84a270",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 8,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "PlanarShadow",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "state: TransparencyMethod = 1",
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "PlanarShadow/default.vs.bin",
+      "size": 128,
+      "sha1": "4fada2ee49da52bb95eb0783380c962d8c0aaf0f",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "PlanarShadow/default.ps.bin",
+      "size": 60,
+      "sha1": "0b2e77b0f1e7c8702ce6848ef68e77e25b85598b",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 1,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "state: TransparencyMethod = 1",
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": {
+      "file": "PlanarShadow/default_2.vs.bin",
+      "size": 128,
+      "sha1": "4fada2ee49da52bb95eb0783380c962d8c0aaf0f",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 66,
+     "states": [
+      "state: TransparencyMethod = 1",
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(1 - SPECULAR), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_4",
+     "index": 0,
+     "implementation": 4,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 66,
+     "states": [
+      "state: TransparencyMethod = 1",
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(SPECULAR), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "PlanarShadow/fog.vs.bin",
+      "size": 324,
+      "sha1": "1799c36ba78e78980b80282ed6279c4f1471faf3",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 17,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "PlanarShadow/fog.ps.bin",
+      "size": 60,
+      "sha1": "0b2e77b0f1e7c8702ce6848ef68e77e25b85598b",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 1,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "state: TransparencyMethod = 1",
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": {
+      "file": "PlanarShadow/fog_2.vs.bin",
+      "size": 128,
+      "sha1": "4fada2ee49da52bb95eb0783380c962d8c0aaf0f",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 66,
+     "states": [
+      "state: TransparencyMethod = 1",
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(1 - SPECULAR), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_4",
+     "index": 1,
+     "implementation": 4,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 66,
+     "states": [
+      "state: TransparencyMethod = 1",
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(SPECULAR), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "state: TransparencyMethod = 1",
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "PlanarShadow/simple.vs.bin",
+      "size": 128,
+      "sha1": "4fada2ee49da52bb95eb0783380c962d8c0aaf0f",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "PlanarShadow/simple.ps.bin",
+      "size": 60,
+      "sha1": "0b2e77b0f1e7c8702ce6848ef68e77e25b85598b",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 1,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "state: TransparencyMethod = 1",
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": {
+      "file": "PlanarShadow/simple_2.vs.bin",
+      "size": 128,
+      "sha1": "4fada2ee49da52bb95eb0783380c962d8c0aaf0f",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 66,
+     "states": [
+      "state: TransparencyMethod = 1",
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(1 - SPECULAR), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_4",
+     "index": 2,
+     "implementation": 4,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 66,
+     "states": [
+      "state: TransparencyMethod = 1",
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(SPECULAR), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "PlanarShadow_Skin",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "FLOAT1",
+     "usage": "blendindices"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "PlanarShadow_Skin/default.vs.bin",
+      "size": 128,
+      "sha1": "4fada2ee49da52bb95eb0783380c962d8c0aaf0f",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "PlanarShadow_Skin/default.ps.bin",
+      "size": 60,
+      "sha1": "0b2e77b0f1e7c8702ce6848ef68e77e25b85598b",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 1,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "state: TransparencyMethod = 1",
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": {
+      "file": "PlanarShadow_Skin/default_2.vs.bin",
+      "size": 128,
+      "sha1": "4fada2ee49da52bb95eb0783380c962d8c0aaf0f",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 70,
+     "states": [
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(TFACTOR), alpha SELECTARG2(TFACTOR)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_4",
+     "index": 0,
+     "implementation": 4,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 70,
+     "states": [
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(1 - SPECULAR), alpha SELECTARG2(SPECULAR)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_5",
+     "index": 0,
+     "implementation": 5,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 70,
+     "states": [
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(SPECULAR), alpha SELECTARG2(SPECULAR)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "PlanarShadow_Skin/fog.vs.bin",
+      "size": 324,
+      "sha1": "1799c36ba78e78980b80282ed6279c4f1471faf3",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 17,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "PlanarShadow_Skin/fog.ps.bin",
+      "size": 60,
+      "sha1": "0b2e77b0f1e7c8702ce6848ef68e77e25b85598b",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 1,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "state: TransparencyMethod = 1",
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": {
+      "file": "PlanarShadow_Skin/fog_2.vs.bin",
+      "size": 128,
+      "sha1": "4fada2ee49da52bb95eb0783380c962d8c0aaf0f",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 70,
+     "states": [
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(TFACTOR), alpha SELECTARG2(TFACTOR)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_4",
+     "index": 1,
+     "implementation": 4,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 70,
+     "states": [
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(1 - SPECULAR), alpha SELECTARG2(SPECULAR)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_5",
+     "index": 1,
+     "implementation": 5,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 70,
+     "states": [
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(SPECULAR), alpha SELECTARG2(SPECULAR)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "PlanarShadow_Skin/simple.vs.bin",
+      "size": 128,
+      "sha1": "4fada2ee49da52bb95eb0783380c962d8c0aaf0f",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "PlanarShadow_Skin/simple.ps.bin",
+      "size": 60,
+      "sha1": "0b2e77b0f1e7c8702ce6848ef68e77e25b85598b",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 1,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "state: TransparencyMethod = 1",
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(DIFFUSE), alpha SELECTARG2(DIFFUSE)"
+     ],
+     "vs": {
+      "file": "PlanarShadow_Skin/simple_2.vs.bin",
+      "size": 128,
+      "sha1": "4fada2ee49da52bb95eb0783380c962d8c0aaf0f",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 70,
+     "states": [
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(TFACTOR), alpha SELECTARG2(TFACTOR)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_4",
+     "index": 2,
+     "implementation": 4,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 70,
+     "states": [
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(1 - SPECULAR), alpha SELECTARG2(SPECULAR)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_5",
+     "index": 2,
+     "implementation": 5,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 70,
+     "states": [
+      "state: DstBlend = INVSRCALPHA",
+      "state: SrcBlend = SRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG2(SPECULAR), alpha SELECTARG2(SPECULAR)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "PostFX",
+   "selectable": 1,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT4",
+     "usage": "position"
+    },
+    {
+     "stream": 1,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 2,
+     "register": 2,
+     "type": "FLOAT3",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "PostFX/default.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "PostFX/default.ps.bin",
+      "size": 176,
+      "sha1": "d9f3b2e1a2c9988ea0d62402f10bca1c23921b68",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 8,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": {
+      "file": "PostFX/default_2.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "Texture2x",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "Texture2x/default.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "Texture2x/default.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "Texture2x/fog.vs.bin",
+      "size": 228,
+      "sha1": "c8dec576c949c739cedb2a29988cb1fb1d8d7eaa",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 12,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "Texture2x/fog.ps.bin",
+      "size": 116,
+      "sha1": "c9378ee67bc113f1de30cbf4817832136e876aa0",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "Texture2x/simple.vs.bin",
+      "size": 88,
+      "sha1": "4c1a2def0546bcb7f4a1a45026ab20ea446b611c",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "Texture2x/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "Texture2x_Skin",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "FLOAT1",
+     "usage": "blendindices"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 3,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "Texture2x_Skin/default.vs.bin",
+      "size": 88,
+      "sha1": "aa80e9b8df7ef8c4d812fa93cf278fc6b15512e6",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "Texture2x_Skin/default.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 326,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 326,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "Texture2x_Skin/fog.vs.bin",
+      "size": 228,
+      "sha1": "bdbb243cebdfdaad1d256aaa7c9964ff47bbdd77",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 12,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "Texture2x_Skin/fog.ps.bin",
+      "size": 116,
+      "sha1": "c9378ee67bc113f1de30cbf4817832136e876aa0",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 326,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 326,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "Texture2x_Skin/simple.vs.bin",
+      "size": 88,
+      "sha1": "aa80e9b8df7ef8c4d812fa93cf278fc6b15512e6",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "Texture2x_Skin/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 326,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 326,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "TextureApt",
+   "selectable": 1,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "TextureApt/default.vs.bin",
+      "size": 152,
+      "sha1": "0fc4295d6b301e7ac312a7eddc3da55ac74c0335",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 7,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "TextureApt/default.ps.bin",
+      "size": 76,
+      "sha1": "421c2144c077ec7e199c25903264d5ca0cb53a75",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 2,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)",
+      "stage 1: color ADD(CURRENT, SPECULAR), alpha DISABLE"
+     ],
+     "vs": {
+      "file": "TextureApt/default_2.vs.bin",
+      "size": 152,
+      "sha1": "0fc4295d6b301e7ac312a7eddc3da55ac74c0335",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 7,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "default_3_pass1",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 2,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "state: TransparencyMethod = 1",
+      "state: SrcBlend = SRCALPHA",
+      "state: DstBlend = INVSRCALPHA"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": {
+      "file": "TextureApt/default_3_pass1.vs.bin",
+      "size": 124,
+      "sha1": "fb4f1c1cb8951ae786fabb17f506690f7ef0351f",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "default_3_pass2",
+     "index": 0,
+     "implementation": 3,
+     "pass": 2,
+     "passes": 2,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0",
+      "state: TransparencyMethod = 1",
+      "state: SrcBlend = SRCALPHA",
+      "state: DstBlend = ONE"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": {
+      "file": "TextureApt/default_3_pass2.vs.bin",
+      "size": 116,
+      "sha1": "cc3748b879a1fdf378ba809bf4e64da969501945",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "default_4",
+     "index": 0,
+     "implementation": 4,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": {
+      "file": "TextureApt/default_4.vs.bin",
+      "size": 124,
+      "sha1": "fb4f1c1cb8951ae786fabb17f506690f7ef0351f",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    }
+   ]
+  },
+  {
+   "name": "XFadeScrollTexture",
+   "selectable": 3,
+   "vertex_declaration": [
+    {
+     "stream": 0,
+     "register": 0,
+     "type": "FLOAT3",
+     "usage": "position"
+    },
+    {
+     "stream": 0,
+     "register": 1,
+     "type": "D3DCOLOR",
+     "usage": "color"
+    },
+    {
+     "stream": 0,
+     "register": 2,
+     "type": "FLOAT2",
+     "usage": "texcoord"
+    }
+   ],
+   "techniques": [
+    {
+     "name": "default",
+     "index": 0,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "XFadeScrollTexture/default.vs.bin",
+      "size": 92,
+      "sha1": "8350aba054d224138bec39a3fe8a1e29cc051301",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "XFadeScrollTexture/default.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "default_2",
+     "index": 0,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "default_3",
+     "index": 0,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "fog",
+     "index": 1,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "XFadeScrollTexture/fog.vs.bin",
+      "size": 232,
+      "sha1": "f422ec9c279239817f2a516221655c8f913cb25e",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 12,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "XFadeScrollTexture/fog.ps.bin",
+      "size": 116,
+      "sha1": "c9378ee67bc113f1de30cbf4817832136e876aa0",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 5,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "fog_2",
+     "index": 1,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": {
+      "file": "XFadeScrollTexture/fog_2.vs.bin",
+      "size": 92,
+      "sha1": "8350aba054d224138bec39a3fe8a1e29cc051301",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": null
+    },
+    {
+     "name": "fog_3",
+     "index": 1,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple",
+     "index": 2,
+     "implementation": 1,
+     "pass": 1,
+     "passes": 1,
+     "fvf": null,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE(TEXTURE, CURRENT), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": {
+      "file": "XFadeScrollTexture/simple.vs.bin",
+      "size": 92,
+      "sha1": "8350aba054d224138bec39a3fe8a1e29cc051301",
+      "profile": "vs_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     },
+     "ps": {
+      "file": "XFadeScrollTexture/simple.ps.bin",
+      "size": 88,
+      "sha1": "04e08b1b8cc7b89b92c17787dc4b506c45b14b73",
+      "profile": "ps_1_1",
+      "kind": "asm",
+      "compiler": null,
+      "creator": "D3DX8 Shader Assembler Version 0.91",
+      "entry": "",
+      "instructions": 3,
+      "engine_reachable": true,
+      "constants": []
+     }
+    },
+    {
+     "name": "simple_2",
+     "index": 2,
+     "implementation": 2,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color MODULATE2X(TEXTURE, DIFFUSE), alpha MODULATE(TEXTURE, DIFFUSE)"
+     ],
+     "vs": null,
+     "ps": null
+    },
+    {
+     "name": "simple_3",
+     "index": 2,
+     "implementation": 3,
+     "pass": 1,
+     "passes": 1,
+     "fvf": 322,
+     "states": [
+      "sampler: stage 0 = texture 0"
+     ],
+     "stages": [
+      "stage 0: color SELECTARG1(TEXTURE), alpha SELECTARG1(TEXTURE)"
+     ],
+     "vs": null,
+     "ps": null
+    }
+   ]
+  }
+ ]
+}
