@@ -1,7 +1,7 @@
 """
-fx_2_0 (.fxo) inspection / matching tool for the FIFA shader reconstruction.
+Inspection / matching tool for the FIFA shader reconstruction.
 
-  python tools/fxtool.py status                    verify every .fx in the repo, show progress and what is left
+  python tools/fxtool.py status [GAME]             verify every .fx in the repo, show progress and what is left
   python tools/fxtool.py similar  NAME             closest other effects (start from a solved one)
   python tools/fxtool.py skeleton NAME             write a new .fx: all declarations and techniques, stub functions
   python tools/fxtool.py asm      NAME [filter]    register map + instructions of every unique shader
@@ -9,10 +9,12 @@ fx_2_0 (.fxo) inspection / matching tool for the FIFA shader reconstruction.
   python tools/fxtool.py compare  NAME [-q]        compile the .fx and compare it with the original .fxo
   python tools/fxtool.py build    FILE.fx OUT.fxo  only compile
 
-NAME is an effect name (ball, shaderboot/texture) or a path to a .fx / .fxo file.
+NAME is an effect with its game (fifa16_pc/ball, fifa14_pc/shaderboot/texture) or a path to a .fx / .fxo file.
+The game can be left out if only one game has the effect.
 try_variants() at the end of this file tests many source variants at once, see CLAUDE.md.
 
-Needs Python 3.8+ on Windows and D3DCompiler_43.dll (DirectX End-User Runtimes, June 2010).
+This file contains the commands and the FIFA 14 format (fx_2_0). The FIFA 16 format is in rsf.py.
+Needs Python 3.8+ on Windows. FIFA 14: D3DCompiler_43.dll (DirectX End-User Runtimes, June 2010). FIFA 16: D3DCompiler_47.dll (part of Windows).
 """
 import ctypes, difflib, glob, os, re, struct, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -262,11 +264,11 @@ def registers(code):
 
 # ---------------------------------------------------------------- repository
 def repo_effects():
-    """{name: (source .fx, original .fxo)}, name = path below original_files/<game>/ without extension"""
+    """{name: (source .fx, original .fxo)}, name = path below original_files/ without extension, for example fifa16_pc/ball"""
     out = {}
     for fxo in sorted(glob.glob(os.path.join(ROOT, 'original_files', '**', '*.fxo'), recursive=True)):
         rel = os.path.relpath(fxo, os.path.join(ROOT, 'original_files'))[:-1]
-        out[rel.replace(os.sep, '/').split('/', 1)[1][:-3]] = (os.path.join(ROOT, rel), fxo)
+        out[rel.replace(os.sep, '/')[:-3]] = (os.path.join(ROOT, rel), fxo)
     return out
 
 def locate(name):
@@ -278,8 +280,20 @@ def locate(name):
     for k, (fx, fxo) in all_.items():
         if full in (os.path.normcase(fx), os.path.normcase(fxo)): return k, fx, fxo
     if os.path.isfile(name): return os.path.basename(name), name, name
-    near = difflib.get_close_matches(n, all_, 5, 0.5)
+    games = [k for k in all_ if k.split('/', 1)[1] == n]
+    if len(games) == 1: return (games[0],) + all_[games[0]]
+    if games: raise SystemExit('"%s" exists in several games, write one of: %s' % (name, ', '.join(games)))
+    near = difflib.get_close_matches(n, all_, 5, 0.5) or [k for k in all_ if n.split('/')[-1] in k][:5]
     raise SystemExit('unknown effect "%s"%s' % (name, ', did you mean: ' + ', '.join(near) if near else ''))
+
+def fmt(path):
+    """module for the format of this effect: rsf.py for FIFA 16, this file for FIFA 14 (same functions in both)"""
+    if path.lower().endswith('.fx'): path = locate(path)[2]
+    with open(path, 'rb') as f: magic = f.read(4)
+    if magic == b'RSF\0':
+        import rsf
+        return rsf
+    return sys.modules[__name__]
 
 def load(path):
     return Effect(open(path, 'rb').read())
@@ -289,6 +303,20 @@ def unique_shaders(e):
     out = {}
     for n, c in e.shaders(): out.setdefault(c, []).append(n)
     return list(out.items())
+
+def show_asm(e, only=None):
+    for c, names in unique_shaders(e):
+        if only and not any(only.lower() in n.lower() for n in names): continue
+        print('===== %s\n%s\n%s\n' % (', '.join(names), registers(c), '\n'.join(body(c))))
+
+def one_shader(e, use): return dict(e.shaders())[use]
+
+def variant(path, text, use): return dict(Effect(compile_fx(path, text=text)).shaders())[use]
+
+def difference(a, b, context=1):
+    """([diff lines], number of changed lines) of two shaders"""
+    d = list(difflib.unified_diff(body(a), body(b), 'original', 'ours', lineterm='', n=context))
+    return d, sum(x[0] in '+-' for x in d[2:])
 
 # ---------------------------------------------------------------- compare
 def compare(fx, fxo, verbose=True):
@@ -319,48 +347,63 @@ def compare(fx, fxo, verbose=True):
     return False
 
 # ---------------------------------------------------------------- status / similar
-def status():
+def status(game=None):
     all_ = repo_effects()
+    games = sorted({n.split('/')[0] for n in all_})
+    if game and game not in games: raise SystemExit('unknown game "%s", possible are: %s' % (game, ', '.join(games)))
+    return all([status_of(g, {n: x for n, x in all_.items() if n.startswith(g + '/')}) for g in ([game] if game else games)])
+
+def status_of(game, all_):
+    m = fmt(next(iter(all_.values()))[1])
+    short = lambda n: n.split('/', 1)[1]
     have = [n for n in all_ if os.path.isfile(all_[n][0])]
     def check(n):
-        try: return compile_fx(all_[n][0]) == open(all_[n][1], 'rb').read()
+        try: return m.compile_fx(all_[n][0]) == open(all_[n][1], 'rb').read()
         except RuntimeError: return False
     with ThreadPoolExecutor() as ex: ok = dict(zip(have, ex.map(check, have)))
     todo = []
     for n in all_:
         if n not in ok:
-            u = unique_shaders(load(all_[n][1]))
-            todo.append((sum(len(body(c)) for c, _ in u), len(u), n))
-    print('byte-identical: %d of %d' % (sum(ok.values()), len(all_)))
-    print('  ' + ' '.join(n for n in have if ok[n]))
-    bad = [n for n in have if not ok[n]]
+            u = m.unique_shaders(m.load(all_[n][1]))
+            todo.append((sum(len(m.body(c)) for c, _ in u), len(u), short(n)))
+    print('%s: byte-identical: %d of %d' % (game, sum(ok.values()), len(all_)))
+    print('  ' + ' '.join(short(n) for n in have if ok[n]))
+    bad = [short(n) for n in have if not ok[n]]
     if bad: print('in progress (do not match yet): %d\n  %s' % (len(bad), ' '.join(bad)))
-    print('not started: %d   (unique instructions / unique shaders / name)' % len(todo))
+    if todo: print('not started: %d   (unique instructions / unique shaders / name)' % len(todo))
     for size, k, n in sorted(todo): print('  %5d %2d  %s' % (size, k, n))
     return not bad
 
 def similar(name, top=10):
-    all_ = repo_effects()
-    ops = lambda c: [l.split()[0] for l in body(c) if not l.startswith(('def', 'dcl'))]
-    info = lambda fxo: [(c, n[0].endswith('VertexShader'), ops(c)) for c, n in unique_shaders(load(fxo))]
+    """closest effects of the same game"""
+    game, short = name.split('/', 1)
+    everything = repo_effects()
+    all_ = {n: x for n, x in everything.items() if n.startswith(game + '/')}
+    m = fmt(all_[name][1])
+    ops = lambda c: [l.split()[0] for l in m.body(c) if not l.startswith(('def', 'dcl'))]
+    info = lambda fxo: [(c, n[0].split('/')[-1], ops(c)) for c, n in m.unique_shaders(m.load(fxo))]
     with ThreadPoolExecutor() as ex: data = dict(zip(all_, ex.map(lambda n: info(all_[n][1]), all_)))
-    me, rows = data[name], []
+    me, rows, known = data[name], [], {}
     for n, other in data.items():
         if n == name: continue
         codes, total, score = {c for c, _, _ in other}, 0, 0.0
-        for c, is_vs, o in me:
+        for c, kind, o in me:
             w = len(o); total += w
             if c in codes: score += w; continue
             best = 0
-            for _, v, q in other:
-                if v == is_vs:
-                    m = difflib.SequenceMatcher(None, o, q, False)
-                    if m.real_quick_ratio() > best and m.quick_ratio() > best: best = max(best, m.ratio())
+            for c2, v, q in other:
+                if v != kind: continue
+                if (c, c2) not in known:
+                    s = difflib.SequenceMatcher(None, o, q, False)
+                    known[c, c2] = s.ratio() if s.real_quick_ratio() > max(best, 0.3) and s.quick_ratio() > max(best, 0.3) else 0
+                best = max(best, known[c, c2])
             score += w * best
         rows.append((score / max(total, 1), sum(c in codes for c, _, _ in me), n))
     print('%s: %d unique shaders\nsimilarity  identical shaders  effect' % (name, len(me)))
     for r, k, n in sorted(rows, reverse=True)[:top]:
         print('   %5.1f%%  %2d of %-2d            %s%s' % (r * 100, k, len(me), n, '  [source available]' if os.path.isfile(all_[n][0]) else ''))
+    for n, (fx, _) in everything.items():
+        if n not in all_ and n.split('/', 1)[1] == short: print('same name in another game: %s%s' % (n, '  [source available]' if os.path.isfile(fx) else ''))
 
 # ---------------------------------------------------------------- skeleton
 def flt(x):
@@ -368,6 +411,7 @@ def flt(x):
     for p in range(1, 10):
         t = '%.*g' % (p, x)
         if struct.pack('<f', float(t)) == struct.pack('<f', x): break
+    if 'e' in t and 1e-4 <= abs(x) < 1e7: t = repr(float(t))                  # 10.0 instead of 1e+01
     return t + ('f' if '.' in t or 'e' in t else '.0f')
 
 def lit_value(t):
@@ -449,18 +493,18 @@ def try_variants(name, variants, shader, show=40):
       shader:   e.g. 'basic/P0/PixelShader'
     """
     _, fx, fxo = locate(name)
-    src, want = read_source(fx), dict(load(fxo).shaders())[shader]
-    target = body(want)
+    m = fmt(fxo)
+    src, want = read_source(fx), m.one_shader(m.load(fxo), shader)
     def run(item):
         label, edits = item
         t = src
         for a, b in edits:
             if t.count(a) != 1: return 10**6, label, ['old text found %d times: %s' % (t.count(a), a.strip()[:80])]
             t = t.replace(a, b)
-        try: got = dict(Effect(compile_fx(fx, text=t)).shaders())[shader]
+        try: got = m.variant(fx, t, shader)
         except RuntimeError as x: return 10**6, label, [str(x)]
-        d = list(difflib.unified_diff(target, body(got), 'original', label, lineterm='', n=1))
-        return 0 if got == want else 1 + sum(x[0] in '+-' for x in d[2:]), label, d
+        d, n = m.difference(want, got)
+        return 0 if got == want else 1 + n, label, d
     with ThreadPoolExecutor() as ex: res = sorted(ex.map(run, [('(unchanged)', [])] + list(variants.items())), key=lambda r: r[0])
     for n, label, d in res: print('%7s  %s%s' % ('error' if n == 10**6 else n, label, '  ' + d[0][:200] if n == 10**6 else ''))
     if res[0][0] and show: print('\n'.join(res[0][2][:show]))
@@ -469,25 +513,24 @@ def try_variants(name, variants, shader, show=40):
 def main(argv):
     if not argv or argv[0] not in ('status', 'similar', 'skeleton', 'asm', 'dump', 'compare', 'build'): raise SystemExit(__doc__)
     cmd, args = argv[0], [a for a in argv[1:] if a not in ('-q', '-noasm')]
-    if cmd == 'status': return 0 if status() else 1
+    if cmd == 'status': return 0 if status(*args[:1]) else 1
     if not args: raise SystemExit(__doc__)
     if cmd == 'build':
-        open(args[1], 'wb').write(compile_fx(args[0])); return 0
+        open(args[1], 'wb').write(fmt(args[0]).compile_fx(args[0])); return 0
     name, fx, fxo = locate(args[0])
+    m = fmt(fxo)
     if cmd == 'similar': similar(name)
-    elif cmd == 'dump': print(load(fxo).dump('-noasm' not in argv))
-    elif cmd == 'asm':
-        for c, names in unique_shaders(load(fxo)):
-            if len(args) > 1 and not any(args[1].lower() in n.lower() for n in names): continue
-            print('===== %s\n%s\n%s\n' % (', '.join(names), registers(c), '\n'.join(body(c))))
+    elif cmd == 'dump': print(m.load(fxo).dump('-noasm' not in argv))
+    elif cmd == 'asm': m.show_asm(m.load(fxo), args[1] if len(args) > 1 else None)
     elif cmd == 'skeleton':
         if os.path.exists(fx): raise SystemExit('%s already exists' % fx)
         os.makedirs(os.path.dirname(fx), exist_ok=True)
-        open(fx, 'w').write(skeleton(load(fxo), name.split('/')[-1])); print('written', os.path.relpath(fx))
+        open(fx, 'w').write(m.skeleton(m.load(fxo), name.split('/')[-1])); print('written', os.path.relpath(fx))
     elif cmd == 'compare':
         if not os.path.isfile(fx): raise SystemExit('no source yet: ' + fx)
-        return 0 if compare(fx, args[1] if len(args) > 1 else fxo, '-q' not in argv) else 1
+        return 0 if m.compare(fx, args[1] if len(args) > 1 else fxo, '-q' not in argv) else 1
     return 0
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+    import fxtool                                                        # rsf.py uses the same module
+    sys.exit(fxtool.main(sys.argv[1:]))
